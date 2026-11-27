@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{qrcode}
+\graphicspath{{assets/}{submission/report/assets/}}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=8pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!60!black,
+  pdftitle={FIN42020 Derivative Securities - Group 19 - NVIDIA (NVDA)},
+  pdfauthor={Anay Yogesh Kulkarni, Ethan Sutton, Jose Francisco Aboytes Hernandez, Kaustubh Patil, Mina Youssef}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlist[itemize]{noitemsep,topsep=0.3em}
+\setlist[enumerate]{noitemsep,topsep=0.3em}
+
+\newcommand{\EUR}{\texteuro}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[TODO: #1]}}
+\newcommand{\placeholder}[2][0.92\linewidth]{%
+  \begin{center}
+    \fbox{\parbox[c][#2][c]{#1}{\centering Figure placeholder}}
+  \end{center}
+}
+
+% Set these to the project URLs to enable the corresponding QR codes.
+\newcommand{\repositoryURL}{}
+\newcommand{\applicationURL}{}
+\newcommand{\resourceQR}[1]{%
+  \if\relax\detokenize\expandafter{#1}\relax
+    \fbox{\parbox[c][4cm][c]{4cm}{\centering\todo{URL required}}}%
+  \else
+    \begingroup\edef\next{\noexpand\qrcode[height=4cm]{#1}}\next\endgroup%
+  \fi
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.8cm}
+
+  \includegraphics[width=0.76\textwidth]{ucd-smurfit-logo-white.png}
+
+  \vfill
+
+  {\color{blue!50!black}\rule{0.82\textwidth}{1.5pt}}\\[1.2cm]
+  {\Huge\bfseries FIN42020 Derivative Securities\\[0.35cm] Group Project\par}
+  \vspace{0.9cm}
+  {\LARGE Group 19 - Nvida (NVDA)\par}
+  \vspace{1.2cm}
+  {\color{blue!50!black}\rule{0.82\textwidth}{1.5pt}}
+
+  \vfill
+
+  {\large
+  \begin{tabular}{ll}
+    \textbf{Group Member} & \textbf{Student Number} \\
+    \hline
+    Anay Yogesh Kulkarni & 26133050 \\
+    Ethan Sutton & 22381791 \\
+    Jose Francisco Aboytes Hernandez & 26123297 \\
+    Kaustubh Patil & 25205002 \\
+    Mina Youssef & 14200381 \\
+  \end{tabular}\par}
+
+  \vfill
+
+  {\large UCD Michael Smurfit Graduate Business School\par}
+  \vspace{0.2cm}
+  {\large University College Dublin\par}
+  \vspace{0.5cm}
+  {\large November 2026\par}
+\end{titlepage}
+
+\clearpage
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1cm}
+  {\Huge\bfseries Project Resources\par}
+  \vspace{0.5cm}
+  {\large Group 19 -- NVIDIA (NVDA)\par}
+  \vspace{1cm}
+  {\Large\bfseries Online Application\par}
+  \vspace{0.5cm}
+  \resourceQR{\applicationURL}
+  \par\vspace{0.35cm}
+  \ifx\applicationURL\empty\else\expandafter\url\expandafter{\applicationURL}\fi
+  \vspace{1cm}
+
+  {\Large\bfseries GitHub Repository\par}
+  \vspace{0.5cm}
+  \resourceQR{\repositoryURL}
+  \par\vspace{0.35cm}
+  \ifx\repositoryURL\empty\else\expandafter\url\expandafter{\repositoryURL}\fi
+\end{center}
+
+
+
+
+\clearpage
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% Skeleton only: headings follow the Word document's apparent hierarchy.
+% The Word source has no TOC field or semantic Heading styles.
+% Replace TODOs with reviewed content; no source findings are asserted here.
+\section*{Executive Summary}
+\addcontentsline{toc}{section}{Executive Summary}
+\todo{Summarise the findings from Parts 1--4 after completing the report.}
+
+\clearpage
+\section{Introduction}
+\label{sec:introduction}
+This report examines NVIDIA (NVDA) historical options market data and perform four analyses: put-call parity, implied volatility, delta hedging and volatility trading. The analysis is carried out using observed from 18 September 2026 till 16 October 2026 (Expiration Date).
+
+The main investigation questions addresses how put-call parity condition is satisfied in the obsered market data, how implied volatility shows in the volatity smile, how delta hedging nutrialize exposure risk, and finaly how can NVIDA volatity characteristic be used within standard options tradning strategies. Figure~\ref{fig:main-dataflow} presents the end-to-end workflow through market data prepration process followed by four different stages covering the main investigation quations. In each sectione, we follow a structure approch, we first examines the background and methodology carring the investigation, folloed by results, then a deep dive discussion, and finally conclusion.
+
+We carried out the analysis both using Python, as Jupyter Notebook, and in Microsoft Excel (both attached as part of the deliverable), this due to the nature of the format of data for both tools, we utilised Bloomberg Market Data and Alpha Vantage API (https://alphavantage.co) as market data provider for each took respectively.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{e2e-flow-diagram.png}
+\caption{End-to-end dataflow: market data preparation, validation and derivative analysis.}
+\label{fig:main-dataflow}
+\end{figure}
+
+\clearpage
+\section{Market Data Preparation and Assumptions}
+\label{sec:data}
+
+The section describes how we collect market data, aggregate and perform validation to reach consistant input for the four analyses. Figure~\ref{fig:market-data} show market data pipeline, with the main three stages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{market-data.png}
+\caption{Market data preparation: aggregation and validation of NVIDIA stock prices, option data and risk-free rates.}
+\label{fig:market-data}
+\end{figure}
+
+\subsection{Data Sources and Coverage}
+
+We used two main market data providers to carryout our analysis. Bloomberg \& Alpha Vantage API (https://www.alphavantage.co). The former was used for Microsoft Excel modeling while the later for Python. The main four analyses uses 18 September 2026 as daily trade date and 16 October 2026 as the option expiry.
+
+We used stock prices up to three month before target start date, i.e. 18 September 2026, to calculate rolling 22-day historical volatility. We used the three month US Treasury yield as a proxy for risk-free rate due to direct accessability through API. Table~\ref{tab:inputs} summarise the full input data sources and their coverage.
+
+\begin{table}[htbp]
+\centering
+\caption{Market data sources}
+\label{tab:inputs}
+\begin{tabular}{p{0.28\linewidth}p{0.62\linewidth}}
+\toprule
+Data source & Description \\
+\midrule
+Ticker & NVIDIA (NVDA) \\
+From date & 18 September 2026 \\
+To date / expiry & 16 October 2026 \\
+Option market data & Historical daily option chain, 18 September to 16 October 2026 \\
+Stock prices & Three-month price action from 18 June 2026, with prices through 16 October 2026 (required for 22-day volatility history) \\
+Risk-free rate & Three-month US Treasury, 18 September to 16 October 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Aggregation and Validation}
+
+The preparation process started after fetching all the required data into single common dataset. First, we aggregate the three source into single data entry, close stock price, closing level 1 put/call option chain and risk-free rate. Each row represents a single day containing all the data for that single day.
+
+Data validation process follows and applied on the common dataset, confirming the integrity of the dataset.  
+
+\clearpage
+\section{Part 1: Put-call parity}
+
+\subsection{Method}
+We considered treating this stock as European options, so our formulas will be based on that assumption. That said, the formula we used for treating an option on a stock with no dividend is the following:
+
+\[ C - P = S - K \cdot e^{-rT} \]
+Where:
+\[
+\begin{aligned}
+C &:\quad \text{Call option} \\
+P &:\quad \text{Put option} \\
+S &:\quad \text{Stock price} \\
+K &:\quad \text{Strike} \\
+e^{-rT} &:\quad \text{Present value of the strike}
+\end{aligned}
+\]
+
+With this formula, we expect that two portfolios have the same payoff. Buying a call option, plus selling a put option pays the same as the stock minus its strike price at the expiration date. We express that with the following formula:
+
+\[ C - P = S - \operatorname{PV}(K) \]
+
+Where:
+
+\[ \operatorname{PV}(K) = K \cdot e^{-rT} \]
+
+For each strike out of the 96 that happened on the trade date, we calculated the residuals with the following formula, assuming that R = 0 means that parity holds between them.
+
+\[ R = (C - P) - \left(S - K \cdot e^{-rT}\right) \]
+
+\subsection{Results}
+\begin{table}[H]\centering
+\caption{Put-call parity residuals near the money, 18 September 2026 (USD per share)}
+\begin{tabular}{rrrrl}
+\toprule
+Strike & Call last & Put last & Residual & Outside bid-ask range \\
+\midrule
+190 & 33.35 & 0.66 & -0.182 & No \\
+195 & 28.60 & 0.93 & -0.217 & No \\
+200 & 24.00 & 1.34 & -0.243 & No \\
+205 & 19.90 & 1.97 & 0.011 & Yes \\
+210 & 15.70 & 2.98 & -0.215 & No \\
+215 & 12.15 & 4.35 & -0.151 & No \\
+220 & 9.03 & 6.30 & -0.236 & Yes \\
+225 & 6.45 & 8.67 & -0.202 & Yes \\
+230 & 4.40 & 11.70 & -0.298 & Yes \\
+235 & 2.90 & 16.93 & -2.044 & No \\
+240 & 1.88 & 19.26 & -0.410 & No \\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Summary of put-call parity residuals (USD per share)}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Sample & Strikes or days & Mean residual & Mean absolute residual \\
+\midrule
+All strikes, trade date & 96 & n/a & 65.17 \\
+Strikes 180 to 260, trade date (all traded) & 17 & -1.11 & 1.11 \\
+Strikes 190 to 230, trade date & 9 & -0.19 & 0.20 \\
+Fixed 220 strike, 18 Sep to 16 Oct & 21 days & -0.007 & 0.076 \\
+\bottomrule\end{tabular}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{parity-trade-date.png}
+\caption*{\textbf{Figure 1.} In this plot we can see put-call parity residuals across all strikes on September 18, 2026. Values below 30 and above 260 belong to options that haven’t been traded that day (i.e. last price of zero), it does not mean misspricing issue.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{parity-fixed-220.png}
+\caption*{\textbf{Figure 2.} In this plot we can see put-call parity residuals for the 220 strike prices for each trading day from September 18, 2026 to October 16, 2026.}
+\end{figure}
+
+\clearpage
+\subsection{Discussion}
+Analyzing the data, we can see that arbitrage could be done if we perform the following three actions:
+
+\begin{itemize}
+\item sell the put option (+16.93)
+\item buy the call option (-2.90) and
+\item short the stock (+222.27)
+\end{itemize}
+
+This means we could “virtually” take \$236.30 USD as of today. Why do we consider this as a “virtually” executed option? Because of two main reasons:
+
+\begin{itemize}
+\item The prices we have are stated as “last trades”, meaning that they happen at different times rather than the 4pm stock close.
+\item We are not considering broker’s fees.
+\end{itemize}
+
+Another important factor we need to consider is efficiency. This one can be checked against our parity formulas for each trading day and spot different patterns. In this analysis, we can spot that:
+
+\begin{itemize}
+\item The most liquid strike prices are the ones inside the American range.
+\item At a 220 strike price, we stay near zero every day (parity holds)
+\item As stated in Figure 1, negative residuals that stand near-the-money are not misspriced.
+\end{itemize}
+
+\subsection{Conclusion}
+This analysis has helped us to spot virtual arbitrage opportunities and has deepened our understanding in how European options worked. However, we must be aware that there are some downsides to our analysis that can only be more effective if we were using real data with little latency.
+
+Another issue to consider is that NVIDIA is an American stock, hence we could have used the American method to spot better opportunities in our trading strategy. European options don’t let you sell beforehand, whereas American options do.
+
+The last potential issue to disclose, is that we are not considering NVIDIA’s dividends, which should have been discounted at present value to our formulas.
+
+\clearpage
+\section{Part 2: Implied Volatility}
+
+This section discuss Implied Volatility (IV) phase of the project, starting with the numerical methodology of arriving to IV, followed by result of NVIDIA stock under designated time frame. Finally discussion and conclusions on the observation.
+
+\subsection{Methodology}
+
+
+Implied volatility is the level of volatility at which the price using the Black-Scholes model matches the observed market price. We used the following formulas to price European call (c) and put (p) options on a stock that pays no dividends:
+
+
+\[c=S_0N(d_1)-Ke^{-rT}N(d_2),\qquad p=Ke^{-rT}N(-d_2)-S_0N(-d_1)\]
+
+\[d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)T}{\sigma\sqrt{T}},\qquad d_2=d_1-\sigma\sqrt{T}\]
+
+Because \ensuremath{\sigma} can’t be isolated from the equations, we used Brent’s method, which solved for it numerically. Both call and put prices increase as volatility increases; this means that each valid option price has a unique implied volatility.
+
+
+The inputs are consistent with those in Table 1, with a stock price of \$222.27, a time to maturity of 28/365 years and a continuously compounded risk-free rate of 4.13\%. Dividends were not included because the last ex-dividend date of the 10th of September was before the trade date.
+
+
+To calculate IV, we used the midpoint of the bid and ask prices and used the last traded prices and then provided IVs as a cross-check. Where prices fell below the Black-Scholes lower bound, we could not calculate IV; therefore, these values were left blank.
+
+
+While all strikes are reported, our analysis focused mainly on the \$205 to \$235 range where the strikes are closer to the current stock price and where both calls and puts are traded.
+
+
+\subsection{Results}
+
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+
+Strike & ln(K/S) & Call: mid & Call: last & Call: provider & Put: mid & Put: last & Put: provider \\
+
+\midrule
+
+205 & \ensuremath{-}8.1\% & 32.15\% & 33.61\% & 32.71\% & 33.61\% & 33.54\% & 33.68\% \\
+
+210 & \ensuremath{-}5.7\% & 31.34\% & 31.60\% & 31.73\% & 32.50\% & 32.73\% & 32.71\% \\
+
+215 & \ensuremath{-}3.3\% & 31.17\% & 31.17\% & 31.73\% & 31.74\% & 31.85\% & 31.73\% \\
+
+220 & \ensuremath{-}1.0\% & 30.44\% & 30.56\% & 30.75\% & 31.23\% & 31.54\% & 30.75\% \\
+
+225 & +1.2\% & 30.06\% & 30.06\% & 29.78\% & 30.91\% & 30.89\% & 30.75\% \\
+
+230 & +3.4\% & 29.59\% & 29.59\% & 29.78\% & 30.65\% & 30.87\% & 30.75\% \\
+
+235 & +5.6\% & 29.52\% & 29.35\% & 29.78\% & 30.03\% & 38.85\% & 29.78\% \\
+
+\bottomrule\end{tabular}}\end{center}
+
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+
+Result & Call: mid & Call: last & Put: mid & Put: last \\
+
+\midrule
+
+IV found & 62 & 58 & 96 & 41 \\
+
+Price below Black-Scholes lower bound, no IV & 34 & 37 & 0 & 36 \\
+
+Price equal to Black-Scholes lower bound, IV of zero & 0 & 1 & 0 & 19 \\
+
+\bottomrule\end{tabular}}\end{center}
+
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{iv-call.png}
+\caption*{Call implied volatility against strike, 18 September 2026. Gaps are strikes where no IV exists.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{iv-put.png}
+\caption*{Put implied volatility against strike, 18 September 2026.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{iv-near-money.png}
+\caption*{Near-money implied volatility (bid-ask midpoint), 18 September 2026. (a) Calls and puts at each strike. (b) Out-of-the-money curve. Dashed line: stock close of \$222.27.}
+\end{figure}
+
+\subsection{Discussion}
+
+
+\subsubsection{Shape}
+
+
+The figure shows that implied volatility decreases as the strike price increases, a fall from 33.6\% for the \$205 put to 29.5\% for the \$235 call. It can be seen that implied volatility begins to rise again at more extreme strikes, especially for low-strike puts, as seen in the figure. Plotting implied volatility against strike price produces what is known as a Volatility Smile. In this example, we see a downward skew, which is common in equity options. Black-Scholes assumes constant volatility across all strikes; this skew suggests the market places greater weight on large downward price movements instead of what the lognormal distribution would imply. This is due to supply and demand, as shareholders may purchase puts to protect against a fall in the stock price; changes in volatility and price jumps can also explain this pattern.
+
+
+\subsubsection{Level}
+
+
+The at-the-money implied volatility is about 30.8\%; this is considerably lower than the 22-day historical volatility of 43.8\%, but it is also higher than the 24.8\% volatility that NVDA experienced over the remaining life of the options.
+
+
+\subsubsection{Consistency}
+
+
+Is there consistency between calls and puts? In theory, European calls and puts should have the same implied volatility if they have the same strike price and maturity. The put-call parity holds regardless of the underlying stock price distribution. The curves in the figure show a similar pattern, but the put implied volatility is consistently higher across the near-money strikes. This difference ranges from 0.5 to 1.5 percentage points and averages 0.9. Across all 96 strikes, the average difference increases to 31.2 percentage points, but this figure is driven by untraded in-the-money options and is not overly helpful for this comparison.
+
+
+The main difference between the implied volatility of calls and puts can also be expressed in terms of a deviation from put-call parity. A parity residual of R produces an approximate difference of --R/vega between the put and call implied volatilities. Table 6 shows this relationship using the last traded prices.
+
+
+\par\noindent\begin{minipage}{\linewidth}
+Decomposition of the call-put IV gap (put IV minus call IV, volatility points)
+
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+
+\shortstack{Strike} & \shortstack{Parity residual\\R, last (\$)} & \shortstack{Vega\\(\$ per vol pt)} & \shortstack{Predicted\\gap\\\ensuremath{-}R/vega} & \shortstack{Observed\\gap,\\last} & \shortstack{Observed\\gap,\\mid} & \shortstack{Residual implied\\by mid gap (\$)} & \shortstack{Early-exercise\\effect\\(vol\\pts)} \\
+
+\midrule
+
+205 & +0.011 & 0.154 & \ensuremath{-}0.07 & \ensuremath{-}0.07 & 1.46 & \ensuremath{-}0.22 & 0.05 \\
+
+210 & \ensuremath{-}0.215 & 0.189 & 1.14 & 1.13 & 1.16 & \ensuremath{-}0.22 & 0.07 \\
+
+215 & \ensuremath{-}0.151 & 0.221 & 0.68 & 0.68 & 0.57 & \ensuremath{-}0.13 & 0.11 \\
+
+220 & \ensuremath{-}0.236 & 0.241 & 0.98 & 0.98 & 0.79 & \ensuremath{-}0.19 & 0.16 \\
+
+225 & \ensuremath{-}0.202 & 0.245 & 0.82 & 0.83 & 0.85 & \ensuremath{-}0.21 & 0.24 \\
+
+230 & \ensuremath{-}0.298 & 0.233 & 1.28 & 1.28 & 1.06 & \ensuremath{-}0.25 & 0.38 \\
+
+235 & \ensuremath{-}2.044 & 0.206 & 9.94 & 9.50 & 0.51 & \ensuremath{-}0.11 & 0.64 \\
+
+\bottomrule\end{tabular}}\end{center}
+
+
+Vega at the average of the call and put mid IVs. Early-exercise effect: American minus European put value from a 2,000-step binomial tree, divided by vega. Residuals from Table.
+\end{minipage}\par
+
+
+Strikes between \$205 and \$230 have a predicted and observed implied volatility difference less than 0.01 percentage points from each other. The much larger difference of 9.5 percentage points at the \$235 strike appears to be caused by a stale put trade of \$16.93; this also explains the unusually high last price implied volatility of 38.85\% in the table. Because we know the implied volatility gap can be explained by the parity residual, we now need to know why put-call parity does not hold exactly.
+
+
+For American options on a non-dividend-paying stock, put-call parity is expressed as a range instead of an equality
+
+
+\[S_0-K\leq C-P\leq S_0-Ke^{-rT}\]
+
+So all strikes between \$210 and \$230 fall inside this; e.g. at the \$220 strike, the difference between the call and the put is \$2.73, which is between the lower bound of \$2.27 and the upper bound of \$2.97. This shows that the negative residuals are consistent with American option pricing. We also see that the \$205 strike exceeds the upper bound by just one cent, which is due to rounding; however, the \$235 strike falls below the lower bound, which is further evidence that the put price is stale.
+
+
+The residual on midpoints stays relatively constant across strikes, averaging -\$0.19 and ranging from -\$0.13 to -\$0.25. Given the consistency of this difference, it is likely to be caused by a common factor rather than a mispricing of individual options.
+
+
+The following are three possible explanations of this:
+
+
+\begin{itemize}
+
+\item Timing- at the observed level of volatility, a typical five-minute price movement for NVDA is around \$0.49. A small difference in the timing of the stock and option quotes could potentially explain this residual
+
+\item Borrowing and funding costs - the residual is equivalent to an annual stock carry cost of about 1.1\% or a discount rate of around 3\% rather than the 4.13\% we have used in calculating. This could explain why the call prices are lower relative to the put prices
+
+\item Early exercise -  American puts may benefit from early exercise. Using a European pricing model may have overestimated the put implied volatility.
+
+\end{itemize}
+
+\subsection{Conclusion}
+
+
+Overall, NVDA shows us a downward-sloping volatility skew that is typically associated with equity options with an at-the-money implied volatility of 31\%. The near-the-money call and put implied volatilities differ by around one percentage point on average, and this difference corresponds to a relatively consistent parity residual of approximately 19 cents. Price timing and carry costs may be the most likely explanations; however, early exercise may also be a factor in this. Based on these findings, I believe that the OTM curve in Figure 5 (b) is the most reliable way to see the volatility smile on the trade date.
+
+
+\clearpage
+\section{Part 3: Delta Hedging}
+This section examines delta hedging of a short NVIDIA call using implied volatility and 22-day historical volatility, followed by a comparison of the results and limitations.
+
+\subsection{Methodology}
+\todo{Define the option position, delta calculation, daily rebalancing, cash account, financing assumptions and terminal settlement.}
+
+\subsection{Results}
+\subsubsection{Hedge Using Implied Volatility}
+\todo{Describe the short-call position, daily rebalancing, cash account and terminal settlement. Insert the hedge ledger and P\&L figures.}
+\subsubsection{Hedge Using 22-Day Historical Volatility}
+\todo{Describe the rolling volatility estimate and insert the historical-volatility hedge results.}
+
+\subsection{Discussion}
+\subsubsection{Comparison of the Two Approaches}
+\todo{Compare profitability, hedge exposures, trading costs and limitations on this observed price path.}
+
+\subsection{Conclusion}
+\todo{Summarise the hedge outcomes and the implications of the volatility input.}
+
+\clearpage
+\section{Part 4: Volatility Trade}
+
+\noindent\textbf{NVDA: Task 4 – Volatility Trade}\par
+
+\subsection{Methodology:}
+
+\begin{enumerate}
+
+\item[1.] Check the historical volatility data for the trade date of 18-Sep-2026 against the 16-Oct-2026 chain to confirm that chain is relatively close to the historical data, update the data to include the NVDA stock closing price for the trade date and the 3-month T-Note yield to use for discounting. Recompute the Black-Scholes price for a 220 call to recheck simple assumption of last traded price for 220 call.
+
+\item[2.] Measure the volatility of your option spreads by comparing the implied volatility at each strike for calls and for puts against the historical volatility of HV22. ATM IV (At The Money Implied Volatility) is the average of call ATM IV and put ATM IV at the listed option strike nearest to the current trading price of S0 of 220.
+
+\item[3.] Implement the trading rule to create long and short positions in butterflies or trade volatility with limited risk using short positions in butterflies. If the volatility is unstable, use a straddle or strangle to reach the \$1,500 limit instead. Otherwise, do not enter any trades.
+
+\item[4.] Define the center and wings of the long butterfly. The center is the ATM strike price (220). The width of the wings will equal nearest S0 \ensuremath{\times} \ensuremath{\sigma}ATM \ensuremath{\times} \ensuremath{\surd}T = \$18.93. Using the symmetric width of \$20, the long butterfly is defined as 200/220/240 calls (or puts).
+
+\item[5.] Build both versions. The butterfly constructed with calls will have the following form: short 1 x 200 call, long 2 x 220 calls, short 1 x 240 call. The butterfly constructed with puts will have the following form: long 1 x 200 put, short 2 x 220 put, long 1 x 240 put. Both will be priced at the last traded prices for the respective options.
+
+\item[6.] Evaluate the payoff. Calculate the payoff at the final date of maturity, compound the cost of the premium with rcc, and report the resulting net P\&L for one stock as well as for one contract. In addition, plot the payoff and the P\&L as surface plots over all possible final dates of maturity (and corresponding final stock prices.
+
+\item[7.] Test robustness of the strategy. Compare it to a long volatility strategy with a simple trade-off (e.g., straddle/strangle at last traded prices) as well as to the earlier implemented strategy for trading the Bloomberg-chain prices with a butterfly.
+
+\end{enumerate}
+
+\subsection{Results:}
+
+\subsubsection*{Historical versus implied volatility –}
+
+For the 220 strike, the IV for calls is equal to the IV for puts (atm IV) of 30.75\%. For the option series with HV22, this results in 43.80\% which is 13.05 points or 1.42 times above the ATM IV. Moreover, the call IV curve and the put IV curve for HV22 are only 1 point apart from each other for all listed strikes.
+
+\noindent\textbf{Table 2: Implied volatility by strike versus HV22 (16-Oct-2026 expiry, 18-Sep trade date)}\par
+
+\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+
+Strike & Call IV & Put IV & Average IV & HV22 minus average IV \\\midrule\endhead
+
+205 & 32.71\% & 33.68\% & 33.19\% & 10.61 pts \\
+
+210 & 31.73\% & 32.71\% & 32.22\% & 11.58 pts \\
+
+215 & 31.73\% & 31.73\% & 31.73\% & 12.07 pts \\
+
+220 & 30.75\% & 30.75\% & 30.75\% & 13.05 pts \\
+
+225 & 29.78\% & 30.75\% & 30.26\% & 13.54 pts \\
+
+230 & 29.78\% & 30.75\% & 30.26\% & 13.54 pts \\
+
+235 & 29.78\% & 29.78\% & 29.78\% & 14.02 pts \\
+
+\bottomrule\end{longtable}\endgroup
+
+\begin{center}\small Figure 1: Provider implied volatility by strike (calls and puts) against 22-day historical volatility.\end{center}
+
+\subsubsection*{Selected strategy}
+
+In the HV22 environment, the rule's choice for a short Butterfly centered at 220 with \$20 wings (set to trade at \$18.93) is shown in the positions and last trade prices in Table 3 above. Note that the call and put versions of the trade are identical with respect to quantity and strike price.
+
+\noindent\textbf{Table 3: Butterfly legs and entry prices (last traded, per share)}\par
+
+\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+
+Version & Position & Quantity & Last price & Signed cost \\\midrule\endhead
+
+Calls & Sell 1 \ensuremath{\times} 200 call & \ensuremath{-}1 & 24.00 & \ensuremath{-}24.00 \\
+
+Calls & Buy 2 \ensuremath{\times} 220 call & +2 & 9.03 & 18.06 \\
+
+Calls & Sell 1 \ensuremath{\times} 240 call & \ensuremath{-}1 & 1.88 & \ensuremath{-}1.88 \\
+
+Puts & Sell 1 \ensuremath{\times} 200 put & \ensuremath{-}1 & 1.34 & \ensuremath{-}1.34 \\
+
+Puts & Buy 2 \ensuremath{\times} 220 put & +2 & 6.30 & 12.60 \\
+
+Puts & Sell 1 \ensuremath{\times} 240 put & \ensuremath{-}1 & 19.26 & \ensuremath{-}19.26 \\
+
+\bottomrule\end{longtable}\endgroup
+
+Signed cost = quantity \ensuremath{\times} price; negative = cash received.
+
+\subsubsection*{Payoff and profit at expiry}
+
+At expiry, the position is worth a loss of \$1,413 for both the call and put trades. The 200 call in the call trade option was the only option in the money, losing \$14.13 per share. The two 220 puts in the put trade option collectively earned \$11.74 per share and the 240 put option lost \$25.87 per share, for a net loss of \$14.13 per share, or \$1,413 for the entire trade, which was a loss since the credit earned was not sufficient to cover the loss.
+
+\noindent\textbf{Table 4: Result by version (USD per contract of 100 shares unless stated)}\par
+
+\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}}
+\toprule
+
+Metric & Call butterfly & Put butterfly \\\midrule\endhead
+
+Net entry cost per share (credit shown negative) & \ensuremath{-}7.82 & \ensuremath{-}8.00 \\
+
+Credit received at entry & \$782.00 & \$800.00 \\
+
+Payoff at expiry & \ensuremath{-}\$1,413.00 & \ensuremath{-}\$1,413.00 \\
+
+Financing P\&L on the credit & \$2.48 & \$2.54 \\
+
+Net P\&L & \ensuremath{-}\$628.52 & \ensuremath{-}\$610.46 \\
+
+Break-evens (USD per share) & 207.84 and 232.16 & 208.03 and 231.97 \\
+
+Maximum profit & \$784.48 & \$802.54 \\
+
+Maximum loss & \ensuremath{-}\$1,215.52 & \ensuremath{-}\$1,197.46 \\
+
+\bottomrule\end{longtable}\endgroup
+
+\begin{center}\small Figure 2: Net P\&L at expiry of the short butterfly 200/220/240 (after financing). The diamond marks the actual outcome.\end{center}
+
+The trade makes a profit if NVDA closes below \$207.84 or above \$232.16 for the call version. This trade is opened at \$222.27 which is within the loss zone of this trade setup. The lower break-even is 6.5\% above this price, while the upper break-even is 4.4\% below it.
+
+\subsubsection*{Calls versus puts: which is more expensive?}
+
+According to the last prices the call butterfly transaction has a basis of \$7.82 versus \$8.00 for the put transaction. Therefore the call butterfly is \$0.18 more expensive than the put butterfly (in terms of basis per share) or \$18 more expensive by the contract size in terms of the total credit to receive. The notebook does not print the bid and ask prices for the 200/220/240 calls, only the last prices are shown.
+
+\noindent\textbf{Table 5: Credit from selling the butterfly under each pricing basis}\par
+
+\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+
+Pricing basis & Call credit per contract & Put credit per contract & Put minus call, per share \\\midrule\endhead
+
+Last & \$782.00 & \$800.00 & 0.18 \\
+
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{Robustness: other strikes and outright long volatility}
+
+\begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\toprule
+
+Position & Strikes & Entry cash flow per contract & Payoff per share & Net P\&L per contract \\\midrule\endhead
+
+Short butterfly (selected) & 200 / 220 / 240 & +\$782 / +\$800 & \ensuremath{-}14.13 & \ensuremath{-}\$628.52 / \ensuremath{-}\$610.46 \\
+
+Long straddle & 220 call + 220 put & \ensuremath{-}\$1,533 & 5.87 & \ensuremath{-}\$950.87 \\
+
+Long strangle & 200 put + 240 call & \ensuremath{-}\$322 & 0.00 & \ensuremath{-}\$323.02 \\
+
+Short butterfly, Bloomberg chain (cross-check) & 215 / 220 / 225 & +\$49 / +\$53 & 0.00 & +\$49.19 / +\$53.20 \\
+
+\bottomrule\end{longtable}\endgroup
+
+\subsection{Discussion:}
+
+\subsubsection*{What the signal says}
+
+And looking at HV22 relative to ATM implied volatility in the options market, it is sitting at 13.1 points above with volatility stable. The recent history has shown that real history has been larger than the market has priced in, so we can buy volatility with limited risk as options are cheap. And looking back over the holding period of the strategy, the realized volatility of the stock is 24.8\% and the ATM volatility of the options is 30.7\% so the volatility view did not come to fruition.
+
+\subsubsection*{Why the trade lost money}
+
+However, as the stock price falls to 214.13 (\$8.14 below the opening price) it is now well within the body of the short 200–240 winged spread of a short butterfly position. This type of short butterfly loses money when the stock price is below the lower strike price of the short call wing, losing \$14.13 per share (versus credit of \$7.82 to \$8.00 per share for the setup). In addition, the long-volatility positions of a straddle and a strangle have also performed very poorly. The return on the straddle was a loss of \$950.87 per contract and the return on the strangle was a loss of \$323.02 per contract. Note that the high premium for a short straddle of \$1,533 and a short strangle of \$322 per contract was not repaid. This option is very one sided in terms of how much money it can make versus how much it can lose. As I noted above, the point at which the option would start to become profitable would be for the stock price to fall more than \$14 from the current price or for it to rise more than \$10. The current stock price is \$222.27 so for this call version of the option to become profitable the stock would have to fall to \$208.27 or below (\$222.27 – \$14) or to rise to \$232.27 or above (\$222.27 + \$10).
+
+\subsubsection*{Calls versus puts}
+
+We know from put-call parity that two butterflies on puts and calls will trade at approximately the same price. We notice however that the call version of the butterfly is currently trading \$0.18 over the put version. The far out the strike price of the option’s legs the less likely we are to see current prices, let alone for all of the option’s legs to current and printing at the same time. On the Bloomberg chain the difference between the two option positions has ranged from \$0.04 to \$0.05, which is simply the size of the option’s bid ask spread. Thus there is no arbitrage opportunity and the price disparity between the two positions is simply a function of an efficient market.
+
+\subsection{Conclusion:}
+
+NVDA closed on trade date at \$214.13 within the \$20 wing spread of the short NVDA 200/220/240 butterfly spread. As a result of the lower than implied volatility, the short call version of the trade lost \$628.52 per contract. The short put version lost \$610.46 per contract. The difference in loss of \$18 per share of call options was due to stale, non-synchronous last prices vs. real time prices.
+
+For a trade date close of \$214.13 in NVDA, the two resulting positions lost money in this case: a loss of \$628.52 (calls) and \$610.46 (puts) per contract, after financing. And the call position was the more expensive of the two by \$0.18 per share, a figure that equals the difference in the last price quote for the time the numbers were ran, which were no doubt stale and possibly non-synchronous. The resulting loss is a single path result, and it would have depended on the width of the wings of the position in a significant way, as realized volatility for the period of the option’s life actually was 24.8\%, less than the at-the-money implied volatility.
+
+\section{Conclusions}
+\label{sec:conclusions}
+\todo{Bring together the four analyses and describe what would be done differently.}
+
+% Optional additions, if required by the submission brief:
+% \section*{References}
+% \addcontentsline{toc}{section}{References}
+% \begin{thebibliography}{9}
+% \bibitem{source} Author, title, year, URL or DOI.
+% \end{thebibliography}
+% \appendix
+% \section{Supporting Tables and Reproducibility}
+
+\end{document}

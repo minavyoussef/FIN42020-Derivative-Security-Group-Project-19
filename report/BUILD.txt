@@ -1,0 +1,11 @@
+Build from submission/report:
+  pdflatex -interaction=nonstopmode -halt-on-error report.tex
+  pdflatex -interaction=nonstopmode -halt-on-error report.tex
+
+report.tex is a skeleton, not a completed report. Replace all red TODOs.
+The Word file contains no generated TOC or Heading styles; section levels
+were inferred from its visible headings. No report findings were copied.
+The cover layout and logo come from the reference report LaTeX archive
+found beside the supplied PDF. Confirm group members and submission date.
+The reference project resource links were specific to Capital Markets
+and are not included. Optional references and appendices are commented out.
