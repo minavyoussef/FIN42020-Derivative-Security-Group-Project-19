@@ -85,7 +85,7 @@ source .venv/bin/activate
 Install the dashboard and notebook dependencies:
 
 ```bash
-python -m pip install -r requirement.txt
+python -m pip install -r requirements.txt
 ```
 
 Run the Streamlit application:
