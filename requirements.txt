@@ -1,0 +1,2 @@
+# Standard filename used by Streamlit Community Cloud.
+-r requirement.txt

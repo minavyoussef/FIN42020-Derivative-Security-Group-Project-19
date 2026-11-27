@@ -85,7 +85,7 @@ source .venv/bin/activate
 Install the dashboard and notebook dependencies:
 
 ```bash
-python -m pip install streamlit pandas numpy altair matplotlib scipy requests ipython jinja2 notebook
+python -m pip install -r requirement.txt
 ```
 
 Run the Streamlit application:
