@@ -41,7 +41,7 @@ streamlit run nvida-options-dashboard.py
 
 Open the notebooks with `jupyter notebook`. Run the main notebook before the GARCH extension if prepared data are missing.
 
-The dashboard uses saved results and needs no API key. The main notebook downloads missing raw data from Alpha Vantage; set `ALPHAVANTAGE_API_KEY` in your environment or local `.env`. Credentials and raw downloads are excluded from Git. The GARCH notebook saves its results separately and uses only trade-date and earlier returns for estimation.
+The dashboard uses saved results and needs no API key. The main notebook downloads missing raw data from Alpha Vantage; set `ALPHAVANTAGE_API_KEY` in your environment or local `.env`. Credentials are excluded from Git; raw downloads are included in `output/raw/`. The GARCH notebook saves its results separately and uses only trade-date and earlier returns for estimation.
 
 The saved main-notebook hedge exports currently cover the implied-volatility hedge. Results use one stock and expiry; stale prices, excluded transaction costs and the short GARCH estimation sample limit interpretation.
 
