@@ -1,0 +1,32 @@
+FIN42020 Derivative Securities — Group 19
+
+NVIDIA (NVDA) project submission
+
+Our submission examines NVIDIA options traded on 18 September 2026 and expiring on 16 October 2026. The deliverables include:
+
+- Project report — IN42020-Group19-NVDA-report.pdf
+    Consultancy-style report presenting the methodology, results, discussion and conclusions for put-call parity, implied volatility, delta hedging and volatility trading. The LaTeX source and figures are available in the GitHub repository.
+- Presentation — FIN42020-Group19-NVDA-Presentation.pptx
+    As we are adopting a consultation paradigm, we have created presentation analysis and findings.
+- Excel model — FIN42020-Group19-NVDA-Model.xlsx
+    Supporting workbook containing project calculations and results.
+- Python modeling Jupyter notebooks
+    Python based implementation, wtih GARCH extension for volatility estimation.
+- Interactive dashboard — https://fin42020-derivative-security-group-project-19-nvda.streamlit.app
+    A live Streamlit application presenting the four analyses through interactive charts, heatmap tables and downloadable results. 
+    The application source is included as nvida-options-dashboard.py.
+- Supporting data and results — prepared datasets in output/processed/ and saved analysis outputs in output/results/ in the repo
+
+Online resources
+
+- Repository: https://github.com/minavyoussef/FIN42020-Derivative-Security-Group-Project-19
+- Live dashboard: https://fin42020-derivative-security-group-project-19-nvda.streamlit.app
+
+Group members
+
+Name — Student number
+Anay Yogesh Kulkarni — 26133050
+Ethan Sutton — 22381791
+Jose Francisco Aboytes Hernandez — 26123297
+Kaustubh Patil — 25205002
+Mina Youssef — 14200381

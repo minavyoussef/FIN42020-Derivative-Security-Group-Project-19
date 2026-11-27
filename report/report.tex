@@ -134,14 +134,27 @@
 % Replace TODOs with reviewed content; no source findings are asserted here.
 \section*{Executive Summary}
 \addcontentsline{toc}{section}{Executive Summary}
-\todo{Write the Executive Summary.}
+
+This report examines NVIDIA (NVDA) options for the period of 18 September 2026 till 16 October 2026, across four different analyses put-call parity, implied volatility, delta-hedging performance and volatility-trading outcomes. Historical market data used for the four different methods were obtained from from Alpha Vantage API (https://alphavantage.co) and from the Bloomberg terminal.
+
+\begin{itemize}
+\item Put-call parity: The results were obtained for the put-call parity for at the money (ATM) traded options. The average residual was approximately -\$0.19 per option. Signaling small deviation oitentially early-exercise effect and funding costs rather executable arbitrage with such popular AI player.
+
+\item Implied volatility: NVDA shows us a downward-sloping volatility skew that is typically associated with equity options with an at-the-money implied volatility of 31\%. This suggests that the market priced in less movement than recent history.
+
+\item Delta hedging: A short \$220 call was hedged using the 2 inputs for volatility, BSM Delta and 22-daily historical volatility. The resulting profit after funding the position was \$130 for the implied volatility number and \$72.05 for the 22-day historical volatility of 43.8\% for the delta hedging numbers, suggesting the delta hedge performed better over this price action as expected.
+
+\item Volatility trade: Based on volatility condition a 200/220/240 calls butterfly sold as a volatility trade, result in lost \$628.52 including financing for the trade for each contract. The same trade written as a put trade lost \$610.46 including financing for each contract. The long straddle lost \$216.85 including financing for the trade. The long strangle lost \$64.83 including financing for the trade, a further study of volatility forecast required on to be able to capture NVDA pattern.
+
+
+\end{itemize}
 
 \clearpage
 \section{Introduction}
 \label{sec:introduction}
 This report examines NVIDIA (NVDA) historical options market data and perform four analyses: put-call parity, implied volatility, delta hedging and volatility trading. The analysis is carried out using observed from 18 September 2026 till 16 October 2026 (Expiration Date).
 
-The main investigation questions addresses how put-call parity condition is satisfied in the obsered market data, how implied volatility shows in the volatity smile, how delta hedging nutrialize exposure risk, and finaly how can NVIDA volatity characteristic be used within standard options tradning strategies. Figure~\ref{fig:main-dataflow} presents the end-to-end workflow through market data prepration process followed by four different stages covering the main investigation quations. In each sectione, we follow a structure approch, we first examines the background and methodology carring the investigation, folloed by results, then a deep dive discussion, and finally conclusion.
+The main investigation questions addresses how put-call parity condition is satisfied in the obsered market data, how implied volatility shows in the volatity smile, how delta hedging nutrialise exposure risk, and finaly how can NVIDA volatity characteristic be used within standard options tradning strategies. Figure~\ref{fig:main-dataflow} presents the end-to-end workflow through market data prepration process followed by four different stages covering the main investigation quations. In each sectione, we follow a structure approch, we first examines the background and methodology carring the investigation, folloed by results, then a deep dive discussion, and finally conclusion.
 
 We carried out the analysis both using Python, as Jupyter Notebook, and in Microsoft Excel (both attached as part of the deliverable), this due to the nature of the format of data for both tools, we utilised Bloomberg Market Data and Alpha Vantage API (https://alphavantage.co) as market data provider for each took respectively.
 
@@ -209,110 +222,140 @@ Data validation process follows and applied on the common dataset, confirming th
 \section{Part 1: Put-call parity}
 
 \subsection{Method}
-We considered treating this stock as European options, so our formulas will be based on that assumption. That said, the formula we used for treating an option on a stock with no dividend is the following:
 
-\[ C - P = S - K \cdot e^{-rT} \]
-Where:
-\[
-\begin{aligned}
-C &:\quad \text{Call option} \\
-P &:\quad \text{Put option} \\
-S &:\quad \text{Stock price} \\
-K &:\quad \text{Strike} \\
-e^{-rT} &:\quad \text{Present value of the strike}
-\end{aligned}
-\]
+NVDA options are American-style this is normal for US equity options, we started by using European put-call parity to calculate a benchmark value for each strike. This allows us to compare our results with the bounds for American options. NVDA didn't pay a dividend between the trade date and expiry as the last ex-dividend date was 10th of September 2026, this is the reason that we used the put-call parity formula for a non-dividend paying stock:
 
-With this formula, we expect that two portfolios have the same payoff. Buying a call option, plus selling a put option pays the same as the stock minus its strike price at the expiration date. We express that with the following formula:
+The main idea behind put-call parity is the fact that if two portfolios have the same payoff at expiry then they should have the same value today. Buying a call and selling a put gives a payoff of S – K at expiry, this is the same as holding the stock and borrowing the present value of the strike price. When the difference in market prices exceeds trading costs then there is an opportunity to make a riskless profit. This relationship can be expressed as:
 
-\[ C - P = S - \operatorname{PV}(K) \]
+We calculate the residual for each pair using the formula below. Put-call parity holds exactly when R = 0:
 
-Where:
+American puts can be exercised early because of this parity for American options on a stock that pays no dividend is a range instead of an equality:
 
-\[ \operatorname{PV}(K) = K \cdot e^{-rT} \]
+There is 96 strikes in this option chain, many of the options far from the money did not trade on the chosen date. A last price of zero does not mean the option has no value; it just means no trade took place. To allow for this, we have applied two filters
 
-For each strike out of the 96 that happened on the trade date, we calculated the residuals with the following formula, assuming that R = 0 means that parity holds between them.
+\begin{itemize}
 
-\[ R = (C - P) - \left(S - K \cdot e^{-rT}\right) \]
+\item Testability: Both the call and put must have a last price of at least \$0.50. This left 14 pairs with strikes prices ranging from \$190 to \$255
+
+\item Consistency: A pair is considered consistent with parity when its absolute residual is \$0.50 per share or less
+
+\end{itemize}
 
 \subsection{Results}
-\begin{table}[H]\centering
-\caption{Put-call parity residuals near the money, 18 September 2026 (USD per share)}\label{tab:parity-near-money}
-\begin{tabular}{rrrrl}
-\toprule
-Strike & Call last & Put last & Residual & Outside bid-ask range \\
-\midrule
-190 & 33.35 & 0.66 & -0.182 & No \\
-195 & 28.60 & 0.93 & -0.217 & No \\
-200 & 24.00 & 1.34 & -0.243 & No \\
-205 & 19.90 & 1.97 & 0.011 & Yes \\
-210 & 15.70 & 2.98 & -0.215 & No \\
-215 & 12.15 & 4.35 & -0.151 & No \\
-220 & 9.03 & 6.30 & -0.236 & Yes \\
-225 & 6.45 & 8.67 & -0.202 & Yes \\
-230 & 4.40 & 11.70 & -0.298 & Yes \\
-235 & 2.90 & 16.93 & -2.044 & No \\
-240 & 1.88 & 19.26 & -0.410 & No \\
-\bottomrule\end{tabular}
-\end{table}
 
-\begin{table}[H]\centering
-\caption{Summary of put-call parity residuals (USD per share)}\label{tab:parity-summary}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrr}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{r r r r >{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}}
+
+\caption{Put-call parity residuals for the 14 testable pairs, 18 September 2026 (USD per share)}\label{tab:parity-near-money}\\
+
 \toprule
-Sample & Strikes or days & Mean residual & Mean absolute residual \\
-\midrule
-All strikes, trade date & 96 & n/a & 65.17 \\
-Strikes 180 to 260, trade date (all traded) & 17 & -1.11 & 1.11 \\
-Strikes 190 to 230, trade date & 9 & -0.19 & 0.20 \\
-Fixed 220 strike, 18 Sep to 16 Oct & 21 days & -0.007 & 0.076 \\
-\bottomrule\end{tabular}}
-\end{table}
+Strike & Call last & Put last & Residual & American bounds & Assessment \\\midrule\endfirsthead
+\toprule
+Strike & Call last & Put last & Residual & American bounds & Assessment \\\midrule\endhead
+
+190 & 33.35 & 0.66 & –0.182 & Within & Consistent \\
+
+195 & 28.60 & 0.93 & –0.217 & Within & Consistent \\
+
+200 & 24.00 & 1.34 & –0.243 & Within & Consistent \\
+
+205 & 19.90 & 1.97 & +0.011 & Within (rounding) & Consistent \\
+
+210 & 15.70 & 2.98 & –0.215 & Within & Consistent \\
+
+215 & 12.15 & 4.35 & –0.151 & Within & Consistent \\
+
+220 & 9.03 & 6.30 & –0.236 & Within & Consistent \\
+
+225 & 6.45 & 8.67 & –0.202 & Within & Consistent \\
+
+230 & 4.40 & 11.70 & –0.298 & Within & Consistent \\
+
+235 & 2.90 & 16.93 & –2.044 & Below lower bound & Stale price \\
+
+240 & 1.88 & 19.26 & –0.410 & Within & Consistent \\
+
+245 & 1.20 & 26.23 & –3.076 & Below lower bound & Stale price \\
+
+250 & 0.76 & 30.68 & –2.981 & Below lower bound & Stale price \\
+
+255 & 0.52 & 35.90 & –3.457 & Below lower bound & Stale price \\
+
+\bottomrule\end{longtable}\endgroup
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.42\linewidth} r r r}
+
+\caption{Summary of put-call parity residuals (USD per share)}\label{tab:parity-summary}\\
+
+\toprule
+Sample & Strikes or days & Mean residual & Mean absolute residual \\\midrule\endfirsthead
+\toprule
+Sample & Strikes or days & Mean residual & Mean absolute residual \\\midrule\endhead
+
+Consistent pairs, trade date & 10 & –0.214 & 0.217 \\
+
+Stale-price pairs (235, 245, 250, 255) & 4 & –2.890 & 2.890 \\
+
+Strikes 190 to 230, trade date & 9 & –0.19 & 0.20 \\
+
+Fixed 220 strike, 18 Sep to 16 Oct & 21 days & –0.007 & 0.076 \\
+
+\bottomrule\end{longtable}\endgroup
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{parity-trade-date.png}
-\caption{In this plot we can see put-call parity residuals across all strikes on September 18, 2026. Values below 30 and above 260 belong to options that haven’t been traded that day (i.e. last price of zero), it does not mean misspricing issue.}
+\caption{Put-call parity residuals across all 96 strikes on 18 September 2026. The large values below \$30 and above \$260 come from options that did not trade that day (last price of zero), not from mispricing.}
 \label{fig:parity-trade-date}
 \end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{parity-fixed-220.png}
-\caption{In this plot we can see put-call parity residuals for the 220 strike prices for each trading day from September 18, 2026 to October 16, 2026.}
+\caption{Put-call parity residuals for the \$220 strike on each trading day from 18 September to 16 October 2026.}
 \label{fig:parity-fixed-strike}
 \end{figure}
 
-\clearpage
 \subsection{Discussion}
-Analyzing the data, we can see that arbitrage could be done if we perform the following three actions:
+
+Of the 14 testable pairs there is only 10 consistent with parity, the residuals range from -\$0.41 to +\$0.01, with an average of -\$0.214 per share and a mean absolute residual of \$0.217. This means that the average share price implied by parity is \$222.06, which is close to the observed closing price of \$222.27. The difference of roughly \$0.21 per share works out at roughly \$21 per contract. However this means that once the bid-ask spreads on the call, put and stock are taken into account then there is no practical arbitrage opportunity.
+
+The majority of the residuals are negative this suggests that calls are slightly cheaper relative to puts. However, this is expected with American options. The ability to exercise a put early is what makes it slightly more valuable than its European equivalent, bringing C – P below the European parity value. Nine out of the 10 consistent pairs fall within the American bounds, the one exception is the \$205 strike which is one cent above the upper bound due to rounding. the one exception is the \$205 strike which is one cent above the upper bound due to rounding.
+
+The remaining pairs with strikes of \$235, \$245, \$250 and \$255 have much larger residuals. These range from-\$2.04 to -\$3.46, with an average of -\$2.89, all four fall below the American lower bound. Using the \$235 strike as an example the apparent arbitrage strategy would involve the following
 
 \begin{itemize}
-\item sell the put option (+16.93)
-\item buy the call option (-2.90) and
-\item short the stock (+222.27)
+
+\item selling the put at \$16.93
+
+\item buying the call at \$2.90
+
+\item shorting the stock at \$222.27
+
 \end{itemize}
 
-This means we could “virtually” take \$236.30 USD as of today. Why do we consider this as a “virtually” executed option? Because of two main reasons:
+This would generate an initial cash inflow of \$236.30. At the expiry the stock is bought back at \$235 either by exercising the call or through being assigned on the put, assuming no early exercise. The present value of this payment is \$234.26, so this leaves a profit of \$2.04 per share or \$204 per contract which is only equal to the absolute residual.
+
+This is not treated as real arbitrage for the following three reasons:
 
 \begin{itemize}
-\item The prices we have are stated as “last trades”, meaning that they happen at different times rather than the 4pm stock close.
-\item We are not considering broker’s fees.
+
+\item The put prices appear to be stale, across these four strikes the parity-implied share prices range from \$218.81 to \$220.23, compared to the actual closing price of \$222.27 suggesting that the puts last traded when the share price was lower
+
+\item Last traded prices do not necessarily reflect the prices available to traders at the time of the analysis, the call and put may have traded at different times during the day rather then at the stock close time of 4pm
+
+\item As the put is American style the risk of it being exercised early also the trading cost like bid-ask spreads, fees or the cost of borrowing the stock have not been accounted for in the calculation
+
 \end{itemize}
 
-Another important factor we need to consider is efficiency. This one can be checked against our parity formulas for each trading day and spot different patterns. In this analysis, we can spot that:
-
-\begin{itemize}
-\item The most liquid strike prices are the ones inside the American range.
-\item At a 220 strike price, we stay near zero every day (parity holds)
-\item As stated in Figure~\ref{fig:parity-trade-date}, negative residuals that stand near-the-money are not misspriced.
-\end{itemize}
+Parity also remains relatively consistent over time, this can be seen as Figure~\ref{fig:parity-fixed-strike} shows that at the \$220 strike the residual remains close to zero throughout the period from 18th of September to the 16th of October. The average residual is -\$0.007, with a mean absolute residual of \$0.076.
 
 \subsection{Conclusion}
-This analysis has helped us to spot virtual arbitrage opportunities and has deepened our understanding in how European options worked. However, we must be aware that there are some downsides to our analysis that can only be more effective if we were using real data with little latency.
 
-Another issue to consider is that NVIDIA is an American stock, hence we could have used the American method to spot better opportunities in our trading strategy. European options don’t let you sell beforehand, whereas American options do.
+Our results suggest that put-call parity holds for NVDA options on the 18th September 2026 when untraded and stale prices are not included. Ten of the fourteen testable pairs are consistent with parity the average residual is seen as -\$0.214 per share. This small difference can be attributed to American option pricing and should not be profitable after trading costs. The larger deviations at strikes between \$235 and \$255 I would believe are due to stale put prices. Given this we have found no reliable evidence of arbitrage which suggests the the NVDA options market is reasonably efficient.
 
-The last potential issue to disclose, is that we are not considering NVIDIA’s dividends, which should have been discounted at present value to our formulas.
+The limitations we faced in this analysis are that we used last traded prices which may be stale and may not match the timing of the stocks closing price, transaction costs and stock borrowing costs were also excluded. Lastly we used a 3 month treasury yield for options with only 28 days to expiry. Due to these limitations it was harder to assess smaller deviations accurately, however, the overall conclusion should remain the same.
 
 \clearpage
 \section{Part 2: Implied Volatility}
@@ -504,7 +547,7 @@ Overall, NVDA shows us a downward-sloping volatility skew that is typically asso
 
 \subsection{Methodology}
 
-Starting with NVDA we have taken sell one call contract covering 100 shares, from 18th September 2026 till option expires on 16 October 2026, i.e. 28 days time to expiry. As in our hedge portfolio, we have to stay neutral in the movement of the stocks perhaps we have share each day financed from the cash account. Because the premium that we received on the day one. The strike is close to 220\$ the listed strike closest to the \$222.27 closing price. Table~\ref{tab:delta-hedge-inputs} shows the configuration for delta hedging simulation.
+Starting with NVDA options and price market data, we have taken sell one call contract covering 100 shares, from 18th September 2026 till option expires on 16 October 2026, i.e. 28 days time to expiry. As in our hedge portfolio, we have to stay neutral in the movement of the stocks perhaps we have share each day financed from the cash account. Because the premium that we received on the day one. The strike is close to 220\$ the listed strike closest to the \$222.27 closing price. Table~\ref{tab:delta-hedge-inputs} shows the configuration for delta hedging simulation.
 
 \begingroup\small\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
 \captionsetup{labelsep=period}
@@ -779,7 +822,7 @@ The implied-volatility hedge performed better, earning \$138.47 against \$72.05 
 \clearpage
 \section{Part 4: Volatility Trade}
 
-\subsection{Methodology:}
+\subsection{Methodology}
 
 This section describes volatility trade in NVIDIA based on the target date. We start by comparing 22-days historical and implied volatility (Excel model). In our Python implement, we extend it to account for volatility on volatilities to assess volatility stability measure. This allowed us to extend the space of option strategies that we select from.
 
@@ -956,7 +999,7 @@ Short butterfly, Bloomberg chain (cross-check) & 215 / 220 / 225 & +\$49 / +\$53
 
 \subsection{Discussion}
 
-Looking at HV22 relative to ATM implied volatility in the options market, it is sitting at 13.1 points above with volatility stable. The recent history has shown that real history has been larger than the market has priced in, so we can buy volatility with limited risk as options are cheap. And looking back over the holding period of the strategy, the realized volatility of the stock is 24.8\% and the ATM volatility of the options is 30.7\% so the volatility view did not come to fruition.
+Looking at HV22 relative to ATM implied volatility in the options market, it is sitting at 13.1 points above with volatility stable. The recent history has shown that real history has been larger than the market has priced in, so we can buy volatility with limited risk as options are cheap. And looking back over the holding period of the strategy, the realised volatility of the stock is 24.8\% and the ATM volatility of the options is 30.7\% so the volatility view did not come to fruition.
 
 However, as the stock price falls to 214.13 (\$8.14 below the opening price) it is now well within the body of the short 200–240 winged spread of a short butterfly position. This type of short butterfly loses money when the stock price is below the lower strike price of the short call wing, losing \$14.13 per share (versus credit of \$7.82 to \$8.00 per share for the setup). In addition, the long-volatility positions of a straddle and a strangle have also performed very poorly. The return on the straddle was a loss of \$950.87 per contract and the return on the strangle was a loss of \$323.02 per contract. Note that the high premium for a short straddle of \$1,533 and a short strangle of \$322 per contract was not repaid. This option is very one sided in terms of how much money it can make versus how much it can lose. As I noted above, the point at which the option would start to become profitable would be for the stock price to fall more than \$14 from the current price or for it to rise more than \$10. The current stock price is \$222.27 so for this call version of the option to become profitable the stock would have to fall to \$208.27 or below (\$222.27 – \$14) or to rise to \$232.27 or above (\$222.27 + \$10).
 
@@ -968,11 +1011,17 @@ We know from put-call parity that two butterflies on puts and calls will trade a
 
 NVDA closed on trade date at \$214.13 within the \$20 wing spread of the short NVDA 200/220/240 butterfly spread. As a result of the lower than implied volatility, the short call version of the trade lost \$628.52 per contract. The short put version lost \$610.46 per contract. The difference in loss of \$18 per share of call options was due to stale, non-synchronous last prices vs. real time prices.
 
-For a trade date close of \$214.13 in NVDA, the two resulting positions lost money in this case: a loss of \$628.52 (calls) and \$610.46 (puts) per contract, after financing. And the call position was the more expensive of the two by \$0.18 per share, a figure that equals the difference in the last price quote for the time the numbers were ran, which were no doubt stale and possibly non-synchronous. The resulting loss is a single path result, and it would have depended on the width of the wings of the position in a significant way, as realized volatility for the period of the option’s life actually was 24.8\%, less than the at-the-money implied volatility.
+For a trade date close of \$214.13 in NVDA, the two resulting positions lost money in this case: a loss of \$628.52 (calls) and \$610.46 (puts) per contract, after financing. And the call position was the more expensive of the two by \$0.18 per share, a figure that equals the difference in the last price quote for the time the numbers were ran, which were no doubt stale and possibly non-synchronous. The resulting loss is a single path result, and it would have depended on the width of the wings of the position in a significant way, as realised volatility for the period of the option’s life actually was 24.8\%, less than the at-the-money implied volatility.
 
-\section{Conclusions}
+\section{Report Conclusions}
 \label{sec:conclusions}
-\todo{Bring together the four analyses and describe what would be done differently.}
+The results from the four analyses of the NVDA options market over the time period for which data were fetched were all very consistent. First, near at-the-money options for the NVDA under test are generally priced in line with put-call parity (average residual of about -\$0.19 per share). Larger mispricing of options appears to be due to the last-traded price for the option being stale at the time that quotes are actually arrived at. Second, the implied-volatility for options on NVDA have a downward-sloping skew approximately 30.8\%. As expected, the put implied volatility is on average about 0.9\% (or about 0.009 * 30.8\%) higher than the call implied volatility. The difference here is of the order of the parity residuals for American options priced as if European.
+
+An important aspect for the evaluation of the trading results was the comparison of implied, historical volatility as well as the realised volatility of NVDA’s stock price. The 22-day historical volatility reached a peak of 43.8\% at the beginning of the evaluation period. In contrast, the implied volatility of at-the-money options had decreased and reached about 30.8\%. The realised volatility over the option’s life, however, was much lower and reached 24.8\% on average. As a result, the short \$220 call positions were very profitable when delta-hedged in both scenarios. And an earning about \$130 per contract after financing, using the implied-volatility deltas for hedging and about \$72.05 using the historical-volatility deltas for hedging. The implied-volatility deltas clearly were more suitable for the given option. The historical estimate changed drastically from one day to the following day due to the large stock price movements left by such days. Delta-hedging the short option positions thus certainly reduced the exposure to the underlying stock but did not remove gamma risk, however, especially towards option expiration.
+
+The Volatility Trading Strategy also performed poorly and resulted in losses for the positions selected based on the historical volatility. The Long Straddle and Long Strangle strategies, based on the implied volatility also resulted in losses. In hindsight, even though historical volatility indicated that options were cheap, the closing stock price of \$214.13 and the lower realised volatility of the stock resulted in all the positions selected to result in losses. This strategy heavily depends on good estimates of volatility as well as the payoff of an option and the width of the strike prices for the selected option(s).
+
+The analysis presented here has a few key constraints. First, we used last traded prices for the option quotes, which may not have been current at the time of analysis. This problem is known as non-synchronous price quotes. Secondly, we used the Black-Scholes model to calculate the option values. In this model we assumed all options were European. Thirdly, we kept the implied volatility used for the delta hedge constant for simplicity reasons. Lastly, we did not include any transaction costs in the results of the trading strategies. We also assumed that we rebalanced the positions on a daily basis. An option chain for NVDA was efficiently analyzed in terms of relevant issues. As expected, Parity held, the Skew of option prices was of expected form, and apparent mispricing of specific options disappeared once a stale price was found.
 
 % Optional additions, if required by the submission brief:
 % \section*{References}

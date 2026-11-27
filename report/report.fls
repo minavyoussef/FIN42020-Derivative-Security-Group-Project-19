@@ -225,6 +225,8 @@ INPUT ./report.toc
 INPUT report.toc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx1095.tfm
 OUTPUT report.toc
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
 INPUT ./e2e-flow-diagram.png
 INPUT ./e2e-flow-diagram.png
 INPUT ./e2e-flow-diagram.png
@@ -236,10 +238,6 @@ INPUT ./assets/market-data.png
 INPUT ./assets/market-data.png
 INPUT ./assets/market-data.png
 INPUT ./assets/market-data.png
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm0600.tfm
 INPUT ./assets/parity-trade-date.png
 INPUT ./assets/parity-trade-date.png
 INPUT ./assets/parity-trade-date.png
@@ -288,7 +286,6 @@ INPUT ./assets/butterfly-payoff.png
 INPUT report.aux
 INPUT ./report.out
 INPUT ./report.out
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb

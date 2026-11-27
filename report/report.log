@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.24)  27 NOV 2026 15:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.24)  27 NOV 2026 16:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -559,87 +559,85 @@ Package hyperref Info: Option `pageanchor' set `true' on input line 125.
 
 ] [1
 
-]
-<e2e-flow-diagram.png, id=164, 1454.43375pt x 1040.88875pt>
+{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+<e2e-flow-diagram.png, id=165, 1454.43375pt x 1040.88875pt>
 File: e2e-flow-diagram.png Graphic file (type png)
 <use e2e-flow-diagram.png>
-Package pdftex.def Info: e2e-flow-diagram.png  used on input line 150.
+Package pdftex.def Info: e2e-flow-diagram.png  used on input line 163.
 (pdftex.def)             Requested size: 455.24179pt x 325.80106pt.
  [2
 
  <./e2e-flow-diagram.png>]
-<assets/market-data.png, id=176, 933.4875pt x 300.12125pt>
+<assets/market-data.png, id=177, 933.4875pt x 300.12125pt>
 File: assets/market-data.png Graphic file (type png)
 <use assets/market-data.png>
-Package pdftex.def Info: assets/market-data.png  used on input line 163.
+Package pdftex.def Info: assets/market-data.png  used on input line 176.
 (pdftex.def)             Requested size: 455.24411pt x 146.36461pt.
  [3
 
- <./assets/market-data.png>] [4{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [5
+ <./assets/market-data.png>] [4] [5
 
 ]
-<assets/parity-trade-date.png, id=202, 730.6497pt x 297.0297pt>
+<assets/parity-trade-date.png, id=196, 730.6497pt x 297.0297pt>
 File: assets/parity-trade-date.png Graphic file (type png)
 <use assets/parity-trade-date.png>
-Package pdftex.def Info: assets/parity-trade-date.png  used on input line 274.
+Package pdftex.def Info: assets/parity-trade-date.png  used on input line 309.
 (pdftex.def)             Requested size: 455.24411pt x 185.07202pt.
-<assets/parity-fixed-220.png, id=203, 730.6497pt x 297.0297pt>
+<assets/parity-fixed-220.png, id=197, 730.6497pt x 297.0297pt>
 File: assets/parity-fixed-220.png Graphic file (type png)
 <use assets/parity-fixed-220.png>
-Package pdftex.def Info: assets/parity-fixed-220.png  used on input line 280.
+Package pdftex.def Info: assets/parity-fixed-220.png  used on input line 315.
 (pdftex.def)             Requested size: 455.24411pt x 185.07202pt.
- [6 <./assets/parity-trade-date.png> <./assets/parity-fixed-220.png>] [7
-
-]
-<assets/iv-call.png, id=219, 1014.79124pt x 462.72874pt>
+ [6 <./assets/parity-trade-date.png> <./assets/parity-fixed-220.png>] [7] [8]
+<assets/iv-call.png, id=217, 1014.79124pt x 462.72874pt>
 File: assets/iv-call.png Graphic file (type png)
 <use assets/iv-call.png>
-Package pdftex.def Info: assets/iv-call.png  used on input line 394.
+Package pdftex.def Info: assets/iv-call.png  used on input line 437.
 (pdftex.def)             Requested size: 432.48051pt x 197.20432pt.
- [8
+ [9
 
 ]
-<assets/iv-put.png, id=227, 1014.79124pt x 462.72874pt>
+<assets/iv-put.png, id=230, 1014.79124pt x 462.72874pt>
 File: assets/iv-put.png Graphic file (type png)
 <use assets/iv-put.png>
-Package pdftex.def Info: assets/iv-put.png  used on input line 400.
+Package pdftex.def Info: assets/iv-put.png  used on input line 443.
 (pdftex.def)             Requested size: 432.48051pt x 197.20432pt.
-<assets/iv-near-money.png, id=228, 451.6875pt x 171.1485pt>
+<assets/iv-near-money.png, id=231, 451.6875pt x 171.1485pt>
 File: assets/iv-near-money.png Graphic file (type png)
 <use assets/iv-near-money.png>
-Package pdftex.def Info: assets/iv-near-money.png  used on input line 406.
+Package pdftex.def Info: assets/iv-near-money.png  used on input line 449.
 (pdftex.def)             Requested size: 432.48051pt x 163.88022pt.
- [9 <./assets/iv-call.png> <./assets/iv-put.png> <./assets/iv-near-money.png>] [10] [11] [12
+ [10 <./assets/iv-call.png> <./assets/iv-put.png> <./assets/iv-near-money.png>] [11] [12] [13
 
 ]
-<assets/delta-docx-figure-1.png, id=265, 722.7pt x 260.172pt>
+<assets/delta-docx-figure-1.png, id=268, 722.7pt x 260.172pt>
 File: assets/delta-docx-figure-1.png Graphic file (type png)
 <use assets/delta-docx-figure-1.png>
-Package pdftex.def Info: assets/delta-docx-figure-1.png  used on input line 605.
+Package pdftex.def Info: assets/delta-docx-figure-1.png  used on input line 648.
 (pdftex.def)             Requested size: 455.24411pt x 163.88936pt.
 
-ignored: Infinite glue shrinkage found in box being split [13 <./assets/delta-docx-figure-1.png>]
-<assets/delta-docx-figure-2.png, id=274, 1013.7875pt x 411.5375pt>
+ignored: Infinite glue shrinkage found in box being split [14 <./assets/delta-docx-figure-1.png>]
+<assets/delta-docx-figure-2.png, id=277, 1013.7875pt x 411.5375pt>
 File: assets/delta-docx-figure-2.png Graphic file (type png)
 <use assets/delta-docx-figure-2.png>
-Package pdftex.def Info: assets/delta-docx-figure-2.png  used on input line 702.
+Package pdftex.def Info: assets/delta-docx-figure-2.png  used on input line 745.
 (pdftex.def)             Requested size: 455.24411pt x 184.80083pt.
- [14] [15 <./assets/delta-docx-figure-2.png>] [16]
-ignored: Infinite glue shrinkage found in box being split [17
+ [15] [16 <./assets/delta-docx-figure-2.png>] [17]
+ignored: Infinite glue shrinkage found in box being split [18
 
 ]
-<assets/volatility-comparison.png, id=305, 731.01105pt x 297.39105pt>
+<assets/volatility-comparison.png, id=308, 731.01105pt x 297.39105pt>
 File: assets/volatility-comparison.png Graphic file (type png)
 <use assets/volatility-comparison.png>
-Package pdftex.def Info: assets/volatility-comparison.png  used on input line 838.
+Package pdftex.def Info: assets/volatility-comparison.png  used on input line 881.
 (pdftex.def)             Requested size: 455.24411pt x 185.20189pt.
- [18 <./assets/volatility-comparison.png>]
-<assets/butterfly-payoff.png, id=316, 731.01105pt x 333.52605pt>
+ [19 <./assets/volatility-comparison.png>]
+<assets/butterfly-payoff.png, id=319, 731.01105pt x 333.52605pt>
 File: assets/butterfly-payoff.png Graphic file (type png)
 <use assets/butterfly-payoff.png>
-Package pdftex.def Info: assets/butterfly-payoff.png  used on input line 908.
+Package pdftex.def Info: assets/butterfly-payoff.png  used on input line 951.
 (pdftex.def)             Requested size: 455.24411pt x 207.70514pt.
- [19 <./assets/butterfly-payoff.png>] [20] [21] (./report.aux <Reading QR code for "https://fin42020-derivative-security-group-project-19-nvda.streamlit.app" at level 5-M from aux file.>
+ [20 <./assets/butterfly-payoff.png>] [21] [22] [23] (./report.aux <Reading QR code for "https://fin42020-derivative-security-group-project-19-nvda.streamlit.app" at level 5-M from aux file.>
 <Reading QR code for "https://github.com/minavyoussef/FIN42020-Derivative-Security-Group-Project-19" at level 5-M from aux file.>
 )
  ***********
@@ -647,21 +645,21 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 7E8C60475E638BB3F78CC5D2BE34CE78;3347.
+(rerunfilecheck)             Checksum: 051DC010712AACB948D05CA50E6AC380;3380.
  ) 
 Here is how much of TeX's memory you used:
- 17067 strings out of 467525
- 269619 string characters out of 5418982
- 823461 words of memory out of 5000000
- 45491 multiletter control sequences out of 15000+600000
- 652637 words of font info for 179 fonts, out of 8000000 for 9000
+ 17052 strings out of 467525
+ 269357 string characters out of 5418982
+ 823554 words of memory out of 5000000
+ 45486 multiletter control sequences out of 15000+600000
+ 650809 words of font info for 172 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,14n,117p,1780b,661s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
-Output written on report.pdf (24 pages, 1302325 bytes).
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx2488.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm0900.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on report.pdf (26 pages, 1301592 bytes).
 PDF statistics:
- 439 PDF objects out of 1000 (max. 8388607)
- 349 compressed objects within 4 object streams
- 93 named destinations out of 1000 (max. 500000)
- 45837 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 443 PDF objects out of 1000 (max. 8388607)
+ 353 compressed objects within 4 object streams
+ 95 named destinations out of 1000 (max. 500000)
+ 41741 words of extra memory for PDF output out of 42996 (max. 10000000)
 

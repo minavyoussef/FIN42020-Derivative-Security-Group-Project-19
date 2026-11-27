@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1795792272.74331 "/Users/mina/Library/CloudStorage/GoogleDrive-minav.youssef@gmail.com/My Drive/MScQF/Year-2/FIN42020-Derivative Securities/FIN42020-Derivative Security-Group Project 19/report/report.tex" "report.pdf" "report" 1795792274.29607 0
-  "/Users/mina/Library/CloudStorage/GoogleDrive-minav.youssef@gmail.com/My Drive/MScQF/Year-2/FIN42020-Derivative Securities/FIN42020-Derivative Security-Group Project 19/report/report.tex" 1795792270.64954 53240 3da0ebaca9b2b0348553362904357458 ""
+["pdflatex"] 1795797311.68479 "/Users/mina/Library/CloudStorage/GoogleDrive-minav.youssef@gmail.com/My Drive/MScQF/Year-2/FIN42020-Derivative Securities/FIN42020-Derivative Security-Group Project 19/report/report.tex" "report.pdf" "report" 1795797313.28099 0
+  "/Users/mina/Library/CloudStorage/GoogleDrive-minav.youssef@gmail.com/My Drive/MScQF/Year-2/FIN42020-Derivative Securities/FIN42020-Derivative Security-Group Project 19/report/report.tex" 1795797311.49322 62264 be8a045d6443a6738f07870e46ae3c44 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -9,8 +9,6 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm" 1136768653 3584 402da0b29eafbad07963b1224b222f18 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx1440.tfm" 1136768653 3584 13049b61b922a28b158a38aeff75ee9b ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx2488.tfm" 1136768653 3584 0181dbc4d429c3ba4e30feba37b5df96 ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm0600.tfm" 1136768653 3584 291a5713401683441e0a8c8f4417b17b ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm0800.tfm" 1136768653 3584 49064b465390a8e316a3c8417a050403 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm0900.tfm" 1136768653 3584 d3d8ac8b25ca19c0a40b86a5db1e8ccc ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -40,7 +38,6 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy10.tfm" 1136768653 1124 6c73e740cf17375f03eec0ee63599741 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
-  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
@@ -149,10 +146,10 @@
   "assets/ucd-smurfit-logo-white.png" 1795723386.41521 14207 5892d956f9d1c63c2c72556f1d4d836c ""
   "assets/volatility-comparison.png" 1795789256.8122 94186 3d4bc4d28f81262abd6baf5b95b548a8 ""
   "e2e-flow-diagram.png" 1795716866.66705 474000 094384365fa62b1c4693136919e73ec1 ""
-  "report.aux" 1795792274.21349 17652 92dcd5c9624d5d73a2fcedd2f958585a "pdflatex"
-  "report.out" 1795792274.21451 3347 7e8c60475e638bb3f78cc5d2be34ce78 "pdflatex"
-  "report.tex" 1795792270.64954 53240 3da0ebaca9b2b0348553362904357458 ""
-  "report.toc" 1795792274.21467 2265 8272555ac5c59644efd07df1d238c768 "pdflatex"
+  "report.aux" 1795797313.19122 17846 42dea0c6c592f6b9fdaf6350e38a88a4 "pdflatex"
+  "report.out" 1795797313.19224 3380 051dc010712aacb948d05ca50e6ac380 "pdflatex"
+  "report.tex" 1795797311.49322 62264 be8a045d6443a6738f07870e46ae3c44 ""
+  "report.toc" 1795797313.19242 2271 5231a71bdc8c6dcb71d4d0c92f8c70f5 "pdflatex"
   (generated)
   "report.aux"
   "report.log"
