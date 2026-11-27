@@ -1,0 +1,28 @@
+{
+  "provider": "Alpha Vantage",
+  "symbol": "NVDA",
+  "stock_history_start": "2026-06-18",
+  "trade_date": "2026-09-18",
+  "expiry_date": "2026-10-16",
+  "stock_price_basis": "raw daily close; market_price and stock_close are identical",
+  "option_price_basis": "last-traded price proxy; bid, ask and mark retained separately",
+  "historical_volatility": "22 daily log returns; sample standard deviation annualised by sqrt(252)",
+  "risk_free_source": "daily three-month US Treasury yield",
+  "risk_free_rate_basis": "quoted annual percentage yield divided by 100; maturity-matching proxy",
+  "risk_free_date_alignment": "latest available observation on or before each project trading date",
+  "combined_row_definition": "date, symbol, expiration and strike with paired call and put columns",
+  "dividends_and_exercise_style": "verification required before pricing and hedging",
+  "processed_files": {
+    "stock_prices": "nvda_stock_daily.csv",
+    "options": "nvda_options_chain.csv",
+    "risk_free_rates": "risk_free_rates.csv",
+    "combined_market_data": "nvda_market_dataset.csv"
+  },
+  "row_counts": {
+    "stock_prices": 84,
+    "options": 2279,
+    "risk_free_rates": 21,
+    "combined_market_data": 2279
+  },
+  "generated_utc": "2026-11-27T15:03:12.179637+00:00"
+}

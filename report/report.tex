@@ -13,7 +13,7 @@
 \usepackage{float}
 \usepackage{pdflscape}
 \usepackage{caption}
-\captionsetup{font=small,labelfont=bf,skip=8pt}
+\captionsetup{font=small,labelfont=bf,skip=8pt,labelsep=period}
 \widowpenalty=10000
 \clubpenalty=10000
 \usepackage{xcolor}
@@ -45,7 +45,7 @@
 }
 
 % Set these to the project URLs to enable the corresponding QR codes.
-\newcommand{\repositoryURL}{}
+\newcommand{\repositoryURL}{https://github.com/minavyoussef/FIN42020-Derivative-Security-Group-Project-19}
 \newcommand{\applicationURL}{}
 \newcommand{\resourceQR}[1]{%
   \if\relax\detokenize\expandafter{#1}\relax
@@ -134,7 +134,7 @@
 % Replace TODOs with reviewed content; no source findings are asserted here.
 \section*{Executive Summary}
 \addcontentsline{toc}{section}{Executive Summary}
-\todo{Summarise the findings from Parts 1--4 after completing the report.}
+\todo{Write the Executive Summary.}
 
 \clearpage
 \section{Introduction}
@@ -193,7 +193,17 @@ Risk-free rate & Three-month US Treasury, 18 September to 16 October 2026 \\
 
 The preparation process started after fetching all the required data into single common dataset. First, we aggregate the three source into single data entry, close stock price, closing level 1 put/call option chain and risk-free rate. Each row represents a single day containing all the data for that single day.
 
-Data validation process follows and applied on the common dataset, confirming the integrity of the dataset.  
+Data validation process follows and applied on the common dataset, confirming the integrity of the dataset. We applied the following list of data validation to assess the integrity of the retrieved historical data:
+
+\begin{itemize}
+\item Confirming all observation fall within the target dates.
+\item Checking any duplication of data, including date, ticker, expiry and stricke as grouping criteria.
+\item Validating numerical inputs integrity including missing or non-finite values.
+\item Confirming bids donot exceeds asks.
+\item Validating time to expiry
+\item Validating presence of risk-free rate on all dates (after aggregation)
+\item Flag any zero call and put bid, ask, last traded prices.
+\end{itemize}
 
 \clearpage
 \section{Part 1: Put-call parity}
@@ -227,7 +237,7 @@ For each strike out of the 96 that happened on the trade date, we calculated the
 
 \subsection{Results}
 \begin{table}[H]\centering
-\caption{Put-call parity residuals near the money, 18 September 2026 (USD per share)}
+\caption{Put-call parity residuals near the money, 18 September 2026 (USD per share)}\label{tab:parity-near-money}
 \begin{tabular}{rrrrl}
 \toprule
 Strike & Call last & Put last & Residual & Outside bid-ask range \\
@@ -247,7 +257,7 @@ Strike & Call last & Put last & Residual & Outside bid-ask range \\
 \end{table}
 
 \begin{table}[H]\centering
-\caption{Summary of put-call parity residuals (USD per share)}
+\caption{Summary of put-call parity residuals (USD per share)}\label{tab:parity-summary}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrr}
 \toprule
@@ -262,12 +272,14 @@ Fixed 220 strike, 18 Sep to 16 Oct & 21 days & -0.007 & 0.076 \\
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{parity-trade-date.png}
-\caption*{\textbf{Figure 1.} In this plot we can see put-call parity residuals across all strikes on September 18, 2026. Values below 30 and above 260 belong to options that haven’t been traded that day (i.e. last price of zero), it does not mean misspricing issue.}
+\caption{In this plot we can see put-call parity residuals across all strikes on September 18, 2026. Values below 30 and above 260 belong to options that haven’t been traded that day (i.e. last price of zero), it does not mean misspricing issue.}
+\label{fig:parity-trade-date}
 \end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{parity-fixed-220.png}
-\caption*{\textbf{Figure 2.} In this plot we can see put-call parity residuals for the 220 strike prices for each trading day from September 18, 2026 to October 16, 2026.}
+\caption{In this plot we can see put-call parity residuals for the 220 strike prices for each trading day from September 18, 2026 to October 16, 2026.}
+\label{fig:parity-fixed-strike}
 \end{figure}
 
 \clearpage
@@ -292,7 +304,7 @@ Another important factor we need to consider is efficiency. This one can be chec
 \begin{itemize}
 \item The most liquid strike prices are the ones inside the American range.
 \item At a 220 strike price, we stay near zero every day (parity holds)
-\item As stated in Figure 1, negative residuals that stand near-the-money are not misspriced.
+\item As stated in Figure~\ref{fig:parity-trade-date}, negative residuals that stand near-the-money are not misspriced.
 \end{itemize}
 
 \subsection{Conclusion}
@@ -320,7 +332,7 @@ Implied volatility is the level of volatility at which the price using the Black
 Because \ensuremath{\sigma} can’t be isolated from the equations, we used Brent’s method, which solved for it numerically. Both call and put prices increase as volatility increases; this means that each valid option price has a unique implied volatility.
 
 
-The inputs are consistent with those in Table 1, with a stock price of \$222.27, a time to maturity of 28/365 years and a continuously compounded risk-free rate of 4.13\%. Dividends were not included because the last ex-dividend date of the 10th of September was before the trade date.
+The inputs are consistent with those in Table~\ref{tab:inputs}, with a stock price of \$222.27, a time to maturity of 28/365 years and a continuously compounded risk-free rate of 4.13\%. Dividends were not included because the last ex-dividend date of the 10th of September was before the trade date.
 
 
 To calculate IV, we used the midpoint of the bid and ask prices and used the last traded prices and then provided IVs as a cross-check. Where prices fell below the Black-Scholes lower bound, we could not calculate IV; therefore, these values were left blank.
@@ -332,7 +344,8 @@ While all strikes are reported, our analysis focused mainly on the \$205 to \$23
 \subsection{Results}
 
 
-\begin{center}\small
+\begin{table}[H]\centering\small
+\caption{Implied volatility estimates}\label{tab:iv-estimates}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -355,10 +368,11 @@ Strike & ln(K/S) & Call: mid & Call: last & Call: provider & Put: mid & Put: las
 
 235 & +5.6\% & 29.52\% & 29.35\% & 29.78\% & 30.03\% & 38.85\% & 29.78\% \\
 
-\bottomrule\end{tabular}}\end{center}
+\bottomrule\end{tabular}}\end{table}
 
 
-\begin{center}\small
+\begin{table}[H]\centering\small
+\caption{IV solver outcomes}\label{tab:iv-solver-outcomes}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
@@ -373,22 +387,25 @@ Price below Black-Scholes lower bound, no IV & 34 & 37 & 0 & 36 \\
 
 Price equal to Black-Scholes lower bound, IV of zero & 0 & 1 & 0 & 19 \\
 
-\bottomrule\end{tabular}}\end{center}
+\bottomrule\end{tabular}}\end{table}
 
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{iv-call.png}
-\caption*{Call implied volatility against strike, 18 September 2026. Gaps are strikes where no IV exists.}
+\caption{Call implied volatility against strike, 18 September 2026. Gaps are strikes where no IV exists.}
+\label{fig:call-iv}
 \end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{iv-put.png}
-\caption*{Put implied volatility against strike, 18 September 2026.}
+\caption{Put implied volatility against strike, 18 September 2026.}
+\label{fig:put-iv}
 \end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{iv-near-money.png}
-\caption*{Near-money implied volatility (bid-ask midpoint), 18 September 2026. (a) Calls and puts at each strike. (b) Out-of-the-money curve. Dashed line: stock close of \$222.27.}
+\caption{Near-money implied volatility (bid-ask midpoint), 18 September 2026. (a) Calls and puts at each strike. (b) Out-of-the-money curve. Dashed line: stock close of \$222.27.}
+\label{fig:near-money-iv}
 \end{figure}
 
 \subsection{Discussion}
@@ -412,14 +429,14 @@ The at-the-money implied volatility is about 30.8\%; this is considerably lower 
 Is there consistency between calls and puts? In theory, European calls and puts should have the same implied volatility if they have the same strike price and maturity. The put-call parity holds regardless of the underlying stock price distribution. The curves in the figure show a similar pattern, but the put implied volatility is consistently higher across the near-money strikes. This difference ranges from 0.5 to 1.5 percentage points and averages 0.9. Across all 96 strikes, the average difference increases to 31.2 percentage points, but this figure is driven by untraded in-the-money options and is not overly helpful for this comparison.
 
 
-The main difference between the implied volatility of calls and puts can also be expressed in terms of a deviation from put-call parity. A parity residual of R produces an approximate difference of --R/vega between the put and call implied volatilities. Table 6 shows this relationship using the last traded prices.
+The main difference between the implied volatility of calls and puts can also be expressed in terms of a deviation from put-call parity. A parity residual of R produces an approximate difference of --R/vega between the put and call implied volatilities. Table~\ref{tab:iv-gap-decomposition} shows this relationship using the last traded prices.
 
 
-\par\noindent\begin{minipage}{\linewidth}
-Decomposition of the call-put IV gap (put IV minus call IV, volatility points)
 
 
-\begin{center}\small
+
+\begin{table}[H]\centering\small
+\caption{Decomposition of the call-put IV gap (put IV minus call IV, volatility points)}\label{tab:iv-gap-decomposition}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
@@ -442,11 +459,11 @@ Decomposition of the call-put IV gap (put IV minus call IV, volatility points)
 
 235 & \ensuremath{-}2.044 & 0.206 & 9.94 & 9.50 & 0.51 & \ensuremath{-}0.11 & 0.64 \\
 
-\bottomrule\end{tabular}}\end{center}
+\bottomrule\end{tabular}}\end{table}
 
 
 Vega at the average of the call and put mid IVs. Early-exercise effect: American minus European put value from a 2,000-step binomial tree, divided by vega. Residuals from Table.
-\end{minipage}\par
+
 
 
 Strikes between \$205 and \$230 have a predicted and observed implied volatility difference less than 0.01 percentage points from each other. The much larger difference of 9.5 percentage points at the \$235 strike appears to be caused by a stale put trade of \$16.93; this also explains the unusually high last price implied volatility of 38.85\% in the table. Because we know the implied volatility gap can be explained by the parity residual, we now need to know why put-call parity does not hold exactly.
@@ -479,35 +496,292 @@ The following are three possible explanations of this:
 \subsection{Conclusion}
 
 
-Overall, NVDA shows us a downward-sloping volatility skew that is typically associated with equity options with an at-the-money implied volatility of 31\%. The near-the-money call and put implied volatilities differ by around one percentage point on average, and this difference corresponds to a relatively consistent parity residual of approximately 19 cents. Price timing and carry costs may be the most likely explanations; however, early exercise may also be a factor in this. Based on these findings, I believe that the OTM curve in Figure 5 (b) is the most reliable way to see the volatility smile on the trade date.
+Overall, NVDA shows us a downward-sloping volatility skew that is typically associated with equity options with an at-the-money implied volatility of 31\%. The near-the-money call and put implied volatilities differ by around one percentage point on average, and this difference corresponds to a relatively consistent parity residual of approximately 19 cents. Price timing and carry costs may be the most likely explanations; however, early exercise may also be a factor in this. Based on these findings, I believe that the OTM curve in Figure~\ref{fig:near-money-iv} (b) is the most reliable way to see the volatility smile on the trade date.
 
 
 \clearpage
 \section{Part 3: Delta Hedging}
-This section examines delta hedging of a short NVIDIA call using implied volatility and 22-day historical volatility, followed by a comparison of the results and limitations.
 
 \subsection{Methodology}
-\todo{Define the option position, delta calculation, daily rebalancing, cash account, financing assumptions and terminal settlement.}
+
+Starting with NVDA we have taken sell one call contract covering 100 shares, from 18th September 2026 till option expires on 16 October 2026, i.e. 28 days time to expiry. As in our hedge portfolio, we have to stay neutral in the movement of the stocks perhaps we have share each day financed from the cash account. Because the premium that we received on the day one. The strike is close to 220\$ the listed strike closest to the \$222.27 closing price. Table~\ref{tab:delta-hedge-inputs} shows the configuration for delta hedging simulation.
+
+\begingroup\small\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
+\captionsetup{labelsep=period}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.6500\linewidth}>{\raggedright\arraybackslash}p{0.2900\linewidth}}
+\caption{Delta hedge configuration}\label{tab:delta-hedge-inputs}\\
+\toprule
+
+Input & Value \\\midrule\endfirsthead
+\toprule
+
+Input & Value \\\midrule\endhead
+
+Spot price (18 Sep close) & \$222.27 \\
+
+Strike & \$220 \\
+
+Time to expiry & 28 calendar days (T = days / 365) \\
+
+Implied volatility used for delta (220 call) & 32.07\% \\
+
+Risk-free / financing rate  & 4.00\% \\
+
+Premium received per share & \$9.38 \\
+
+Premium received per contract & \$938.04 \\
+
+\bottomrule\end{longtable}\endgroup
+
+At each closing day the Black-Scholes delta is calculated, with holding the implied volatility  at constant, and adjusting the share position to delta \ensuremath{\times} 100. On 16 October the call expires out of the money, so delta will become zero, the remaining shares are sold, in actual process. Every buy or sale is always settled by the cash account, so as well, therefore nothing is owed on the option and positive balance earns the same rate. a negative balance means we are borrowing and is, put simply, charged at 4.00\% by using actual days / 365, in actual process.
+
+\subsubsection*{Historical-volatility hedge}
+
+The hedge is then repeated again by rolling 22-day historical volatility data in place of the implied volatility, in real-world. The option premium, the share prices and the final option payoff are unchanged and in actual process. Only the volatility data to the daily delta differs, which is normally changing the number of NVDA shares held each day, in real-life scenarios.
+
+Historical volatility is estimated from unadjusted daily closing prices, with the 22-day window rolling forward one trading day at one time, in actual process.
 
 \subsection{Results}
-\subsubsection{Hedge Using Implied Volatility}
-\todo{Describe the short-call position, daily rebalancing, cash account and terminal settlement. Insert the hedge ledger and P\&L figures.}
-\subsubsection{Hedge Using 22-Day Historical Volatility}
-\todo{Describe the rolling volatility estimate and insert the historical-volatility hedge results.}
+
+We perform delta hedge simulation on the target date, brackets denote shares sold or cash borrowed in the tables. Cumulative net P\&L is the premium received, less the current value of the short call, plus the running gain or loss on the share position, before financing, in actual process. Table~\ref{tab:iv-delta-hedge} displying the daily delta hedge on closing share price. Figure~\ref{fig:iv-delta-hedge} shows the cummulative net P\&L on the left and shared held through the simulation period.
+
+
+\begingroup\footnotesize\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.0920\linewidth}>{\raggedright\arraybackslash}p{0.1226\linewidth}>{\raggedright\arraybackslash}p{0.1022\linewidth}>{\raggedright\arraybackslash}p{0.1635\linewidth}>{\raggedright\arraybackslash}p{0.1124\linewidth}>{\raggedright\arraybackslash}p{0.1737\linewidth}>{\raggedright\arraybackslash}p{0.1737\linewidth}}
+\caption{Daily delta hedge of one short \$220 call contract using implied volatility (32.07\%)}\label{tab:iv-delta-hedge}\\
+\toprule
+
+Date & Stock price & Delta & Shares bought (sold) & Shares held & Cash account (\$) & Cum. net P\&L, pre-financing (\$) \\\midrule\endfirsthead
+\toprule
+
+Date & Stock price & Delta & Shares bought (sold) & Shares held & Cash account (\$) & Cum. net P\&L, pre-financing (\$) \\\midrule\endhead
+
+18 Sep & \$222.27 & 0.577 & 57.71 & 57.71 & (11,889.69) & 0.00 \\
+
+21 Sep & \$227.38 & 0.680 & 10.29 & 68.00 & (14,233.48) & 19.46 \\
+
+22 Sep & \$228.87 & 0.710 & 3.01 & 71.01 & (14,924.37) & 32.36 \\
+
+23 Sep & \$225.51 & 0.648 & (6.25) & 64.76 & (13,515.73) & 37.71 \\
+
+24 Sep & \$224.58 & 0.630 & (1.77) & 62.99 & (13,120.56) & 53.27 \\
+
+25 Sep & \$225.07 & 0.642 & 1.23 & 64.23 & (13,399.91) & 69.71 \\
+
+28 Sep & \$228.86 & 0.732 & 8.93 & 73.16 & (15,449.00) & 103.35 \\
+
+29 Sep & \$227.21 & 0.701 & (3.06) & 70.11 & (14,756.36) & 118.02 \\
+
+30 Sep & \$228.38 & 0.731 & 3.01 & 73.12 & (15,446.40) & 133.87 \\
+
+01 Oct & \$230.86 & 0.788 & 5.66 & 78.79 & (16,755.73) & 143.74 \\
+
+02 Oct & \$233.95 & 0.850 & 6.18 & 84.96 & (18,202.36) & 149.31 \\
+
+05 Oct & \$238.90 & 0.937 & 8.74 & 93.70 & (20,295.78) & 162.72 \\
+
+06 Oct & \$239.24 & 0.948 & 1.11 & 94.81 & (20,563.87) & 171.90 \\
+
+07 Oct & \$237.47 & 0.941 & (0.72) & 94.09 & (20,394.82) & 180.81 \\
+
+08 Oct & \$230.48 & 0.847 & (9.42) & 84.67 & (18,226.60) & 166.26 \\
+
+09 Oct & \$229.28 & 0.834 & (1.28) & 83.40 & (17,935.69) & 184.62 \\
+
+12 Oct & \$226.32 & 0.809 & (2.51) & 80.88 & (17,372.93) & 251.31 \\
+
+13 Oct & \$228.52 & 0.909 & 9.99 & 90.87 & (19,657.47) & 264.48 \\
+
+14 Oct & \$221.30 & 0.606 & (30.26) & 60.62 & (12,964.06) & 212.94 \\
+
+15 Oct & \$217.23 & 0.230 & (37.65) & 22.96 & (4,786.45) & 201.18 \\
+
+16 Oct & \$214.13 & 0.000 & (22.96) & 0.00 & 130.39 & 178.25 \\
+
+\bottomrule\end{longtable}\endgroup
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{delta-docx-figure-1.png}
+\captionsetup{labelsep=period}
+\caption{Cumulative net P\&L (before financing) and shares held, implied-volatility hedge of the short \$220 call, USD per contract.}
+\label{fig:iv-delta-hedge}
+\end{figure}
+
+After financing with no shares left and the call worthless at expiry soon, the final cash balance has came up to \$130.39 is our profit.
+
+\begingroup\small\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.6500\linewidth}>{\raggedright\arraybackslash}p{0.2900\linewidth}}
+\caption{Profit and loss breakdown, implied-volatility hedge (USD per contract)}\label{tab:iv-hedge-pnl}\\
+\toprule
+
+Component & Amount \\\midrule\endfirsthead
+\toprule
+
+Component & Amount \\\midrule\endhead
+
+Option premium  & \$938.04 \\
+
+Share hedge trading P\&L & -\$759.79 \\
+
+Net P\&L before financing & \$178.25 \\
+
+Financing cost on the cash account & -\$47.86 \\
+
+Net P\&L after financing & \$130.39 \\
+
+\bottomrule\end{longtable}\endgroup
+
+The trade is at profit. The full \$938.04 premium. Rebalancing cost is about \$759.79 and financing the share position cost a further around \$47.86 and leaving \$130.39 per contract (\$178.25 before financing), in real-world scenes. NVDA closed at \$214.13, below the \$220 strike, so the call expired worthless.
+
+\subsubsection*{Historical-volatility hedge}
+
+The historical-volatility hedge earned a profit around \$72.05 per contract. Over the period the cumulative hedged P\&L was ranging around from -\$31.40 to +\$154.67, which is showing that the hedge was reasonably effective. But because minimised risk that was eliminate. Table~\ref{tab:hv-delta-hedge} display daily hedging simulation using historical-volatility.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.0920\linewidth}>{\raggedright\arraybackslash}p{0.1226\linewidth}>{\raggedright\arraybackslash}p{0.1022\linewidth}>{\raggedright\arraybackslash}p{0.1635\linewidth}>{\raggedright\arraybackslash}p{0.1124\linewidth}>{\raggedright\arraybackslash}p{0.1737\linewidth}>{\raggedright\arraybackslash}p{0.1737\linewidth}}
+\caption{Daily delta hedge of one short \$220 call contract 22-day historical volatility}\label{tab:hv-delta-hedge}\\
+\toprule
+
+Date & Stock price & 22-day HV & Delta & Shares bought (sold) & Shares held & Hedged P\&L \\\midrule\endfirsthead
+\toprule
+
+Date & Stock price & 22-day HV & Delta & Shares bought (sold) & Shares held & Hedged P\&L \\\midrule\endhead
+
+18 Sep & \$222.27 & 43.8\% & 0.568 & 56.81 & 56.81 & \$0.00 \\
+
+21 Sep & \$227.38 & 44.3\% & 0.643 & 7.52 & 64.33 & -\$30.71 \\
+
+22 Sep & \$228.87 & 44.2\% & 0.666 & 2.28 & 66.61 & -\$31.40 \\
+
+23 Sep & \$225.51 & 44.4\% & 0.618 & (4.78) & 61.83 & \$8.21 \\
+
+24 Sep & \$224.58 & 43.1\% & 0.607 & (1.13) & 60.69 & \$34.23 \\
+
+25 Sep & \$225.07 & 42.6\% & 0.617 & 1.00 & 61.69 & \$57.50 \\
+
+28 Sep & \$228.86 & 42.3\% & 0.688 & 7.06 & 68.75 & \$31.82 \\
+
+29 Sep & \$227.21 & 31.6\% & 0.704 & 1.64 & 70.39 & \$60.70 \\
+
+30 Sep & \$228.38 & 26.9\% & 0.766 & 6.16 & 76.55 & \$72.33 \\
+
+01 Oct & \$230.86 & 26.7\% & 0.829 & 6.30 & 82.85 & \$99.31 \\
+
+02 Oct & \$233.95 & 26.2\% & 0.895 & 6.64 & 89.49 & \$124.32 \\
+
+05 Oct & \$238.90 & 25.1\% & 0.974 & 7.91 & 97.40 & \$154.67 \\
+
+06 Oct & \$239.24 & 24.5\% & 0.983 & 0.88 & 98.28 & \$131.34 \\
+
+07 Oct & \$237.47 & 24.6\% & 0.978 & (0.43) & 97.84 & \$144.93 \\
+
+08 Oct & \$230.48 & 25.8\% & 0.896 & (8.22) & 89.63 & \$77.58 \\
+
+09 Oct & \$229.28 & 25.7\% & 0.885 & (1.08) & 88.55 & \$128.78 \\
+
+12 Oct & \$226.32 & 24.6\% & 0.871 & (1.48) & 87.07 & \$129.99 \\
+
+13 Oct & \$228.52 & 24.7\% & 0.957 & 8.66 & 95.73 & \$151.37 \\
+
+14 Oct & \$221.30 & 24.4\% & 0.636 & (32.12) & 63.60 & -\$4.21 \\
+
+15 Oct & \$217.23 & 25.3\% & 0.174 & (46.25) & 17.36 & \$14.31 \\
+
+16 Oct & \$214.13 & 25.7\% & 0.000 & (17.36) & 0.00 & \$72.05 \\
+
+\bottomrule\end{longtable}\endgroup
+
+\subsubsection*{Comparison of the two hedges}
+
+In both delta and historical hedgigng approaches, we realised profit, but the historical-volatility result was \$66.42 lower than the \$138.47 earned on employing implied volatility. Under the implied volatility, the gap came mainly from the share hedge on which share trading lost around \$780.51 under historical volatility against \$714.46. And so the financing costs were almost same at \$50.44 and \$50.07 respectively in the actual process.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{delta-docx-figure-2.png}
+\captionsetup{labelsep=period}
+\caption{Hedged P\&L of the short \$220 call over time: implied-volatility hedge versus 22-day historical-volatility hedge, USD per contract.}
+\label{fig:delta-hedge-comparison}
+\end{figure}
+
+
+
+\begingroup\small\setlength{\tabcolsep}{1.9pt}\renewcommand{\arraystretch}{1.15}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.4400\linewidth}>{\raggedright\arraybackslash}p{0.2300\linewidth}>{\raggedright\arraybackslash}p{0.2700\linewidth}}
+\caption{Comparison of the two hedging approaches (USD per contract)}\label{tab:delta-hedge-comparison}\\
+\toprule
+
+Component & Implied volatility & 22-day historical volatility \\\midrule\endfirsthead
+\toprule
+
+Component & Implied volatility & 22-day historical volatility \\\midrule\endhead
+
+Option premium received & \$903.00 & \$903.00 \\
+
+Stock hedge trading P\&L & -\$714.46 & -\$780.51 \\
+
+Financing P\&L & -\$50.07 & -\$50.44 \\
+
+Option payoff paid at expiry & \$0.00 & \$0.00 \\
+
+Total hedged P\&L & \$138.47 & \$72.05 \\
+
+\bottomrule\end{longtable}\endgroup
 
 \subsection{Discussion}
-\subsubsection{Comparison of the Two Approaches}
-\todo{Compare profitability, hedge exposures, trading costs and limitations on this observed price path.}
+
+\subsubsection*{Construing the implied-volatility hedge}
+
+We sold at 32.07\%, whereas NVDA realised only 24.81\% over the time, so the premium covered the cost of re-hedging. This gap is called as variance risk premium. A delta hedge earns roughly the difference between the volatility sold and the volatility the stock later delivers, to an essential degree.
+
+This is how the position moved. Cumulative P\&L was positive at every close and peaked at \$264.48 on 13 October. NVDA rallied from \$222.27 to \$239.24 by 6 October, lifting delta from 0.577 to 0.948, so we held about 95 shares. When the stock then turned probably, we uncovered the position at lower prices.
+
+Where did it losse money. Daily rebalancing can’t be considered as an perfect hedge, like we buy after gathering, and sell after declines. This pattern created the \$759.79 hedging loss. Most of the damage came in the last three sessions, when the stock fell from \$228.52 to \$214.13 and we sold about 90.9 shares taking moslty P\&L from \$264.48 down to \$178.25.
+
+\subsubsection*{Behaviour of the volatility inputs}
+
+The primary difference between the two methods was like how the volatility estimates evolved, in many aspects, and so, historical volatility began at 43.8\% and stayed above 42\% until 28 September, then dropped sharply to 31.6\% on 29 September 2026, because the large 8.7\% share price move of 27 August left the rolling 22-day window, on itself.
+
+From that point historical volatility settled at around 25\%, much closer to what the volatility the stock actually experienced and diverse from that, the implied volatility stayed relatively stable and strong with the option priced at roughly 30.75.
+
+These differences changed the daily deltas and also the number of shares bought and sold during the hedging period.
+
+\subsubsection*{Showed versus historical volatility}
+
+The historical-volatility hedge is more sensitive to past price movements, as specially when large moves entered or left the rolling window. Implied volatility was, in practice, steadier over the period and made a more clear hedge, in actual process. In simple language, both the daily delta estimates and the effect of the hedge are therefore impacted by the choice of volatility measure.
+
+\subsubsection*{Limitations}
+
+\begin{itemize}
+\item Fixed volatility it has no daily implied-volatility series was available for the 220 strike, the 18 September implied volatility of 32.07\% at every rechecked and was employed, to a noticeable degree. What's more, the daily deltas would maybe affect. Sure enough, plain and straightforward it would, by design, move with the stock and with time on the whole.
+\end{itemize}
+
+\begin{itemize}
+\item No trading costs. Trades are, to be sure, supposed to surface at closing prices with no spread or commission, in many aspects. Its okay so selling the call at the \$9.30 bid rather than the \$9.38 mid would cost \$8 per contract. As, well as, the further costs would be added by the daily share trades.
+\end{itemize}
+
+\begin{itemize}
+\item Daily rebalancing. What's there, after that hedging once a day leaves gamma risk open, within each session. What's more, the finding rests on this single price path.
+\end{itemize}
+
+\begin{itemize}
+\item Model assumptions. Plain and uncomplicated, the 4.00\% financing rate is an approximation. And it says that the, Black-Scholes indicates constant volatility, continuous trading and no jumps, so a mixed rate would be paid by a real desk, in real-world scenarios.
+\end{itemize}
 
 \subsection{Conclusion}
-\todo{Summarise the hedge outcomes and the implications of the volatility input.}
+
+Both hedges were, in practice are profitable mainly the premium received for selling the call was enough to cover the losses on the share hedge and the financing costs, in the actual application.
+
+The implied-volatility hedge performed better, earning \$138.47 against \$72.05 for the historical-volatility hedge. And thus a steadier delta and a more effective hedge were given by the more stable implied-volatility input, to a significant degree, to a noticeable degree. Side by side comparision, the historical measure was twisted whenever large price moves entered or left its window.
 
 \clearpage
 \section{Part 4: Volatility Trade}
 
-\noindent\textbf{NVDA: Task 4 – Volatility Trade}\par
-
 \subsection{Methodology:}
+
+This section describes volatility trade in NVIDIA based on the target date. We start by comparing 22-days historical and implied volatility (Excel model). In our Python implement, we extend it to account for volatility on volatilities to assess volatility stability measure. This allowed us to extend the space of option strategies that we select from.
 
 \begin{enumerate}
 
@@ -529,15 +803,17 @@ This section examines delta hedging of a short NVIDIA call using implied volatil
 
 \subsection{Results:}
 
-\subsubsection*{Historical versus implied volatility –}
+\subsubsection*{Historical versus implied volatility}
 
 For the 220 strike, the IV for calls is equal to the IV for puts (atm IV) of 30.75\%. For the option series with HV22, this results in 43.80\% which is 13.05 points or 1.42 times above the ATM IV. Moreover, the call IV curve and the put IV curve for HV22 are only 1 point apart from each other for all listed strikes.
-
-\noindent\textbf{Table 2: Implied volatility by strike versus HV22 (16-Oct-2026 expiry, 18-Sep trade date)}\par
 
 \begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\caption{Implied volatility by strike versus HV22 (16-Oct-2026 expiry, 18-Sep trade date)}\label{tab:volatility-vs-hv22}\\
+\toprule
+
+Strike & Call IV & Put IV & Average IV & HV22 minus average IV \\\midrule\endfirsthead
 \toprule
 
 Strike & Call IV & Put IV & Average IV & HV22 minus average IV \\\midrule\endhead
@@ -558,17 +834,23 @@ Strike & Call IV & Put IV & Average IV & HV22 minus average IV \\\midrule\endhea
 
 \bottomrule\end{longtable}\endgroup
 
-\begin{center}\small Figure 1: Provider implied volatility by strike (calls and puts) against 22-day historical volatility.\end{center}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{volatility-comparison.png}
+\caption{Provider implied volatility by strike (calls and puts) against 22-day historical volatility.}
+\label{fig:volatility-comparison}
+\end{figure}
 
 \subsubsection*{Selected strategy}
 
-In the HV22 environment, the rule's choice for a short Butterfly centered at 220 with \$20 wings (set to trade at \$18.93) is shown in the positions and last trade prices in Table 3 above. Note that the call and put versions of the trade are identical with respect to quantity and strike price.
-
-\noindent\textbf{Table 3: Butterfly legs and entry prices (last traded, per share)}\par
+In the HV22 environment, the rule's choice for a short Butterfly centered at 220 with \$20 wings (set to trade at \$18.93) is shown in the positions and last trade prices in Table~\ref{tab:butterfly-legs} above. Note that the call and put versions of the trade are identical with respect to quantity and strike price.
 
 \begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\caption{Butterfly legs and entry prices (last traded, per share)}\label{tab:butterfly-legs}\\
+\toprule
+
+Version & Position & Quantity & Last price & Signed cost \\\midrule\endfirsthead
 \toprule
 
 Version & Position & Quantity & Last price & Signed cost \\\midrule\endhead
@@ -593,11 +875,13 @@ Signed cost = quantity \ensuremath{\times} price; negative = cash received.
 
 At expiry, the position is worth a loss of \$1,413 for both the call and put trades. The 200 call in the call trade option was the only option in the money, losing \$14.13 per share. The two 220 puts in the put trade option collectively earned \$11.74 per share and the 240 put option lost \$25.87 per share, for a net loss of \$14.13 per share, or \$1,413 for the entire trade, which was a loss since the credit earned was not sufficient to cover the loss.
 
-\noindent\textbf{Table 4: Result by version (USD per contract of 100 shares unless stated)}\par
-
 \begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.48\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}}
+\caption{Result by version (USD per contract of 100 shares unless stated)}\label{tab:butterfly-results}\\
+\toprule
+
+Metric & Call butterfly & Put butterfly \\\midrule\endfirsthead
 \toprule
 
 Metric & Call butterfly & Put butterfly \\\midrule\endhead
@@ -620,19 +904,25 @@ Maximum loss & \ensuremath{-}\$1,215.52 & \ensuremath{-}\$1,197.46 \\
 
 \bottomrule\end{longtable}\endgroup
 
-\begin{center}\small Figure 2: Net P\&L at expiry of the short butterfly 200/220/240 (after financing). The diamond marks the actual outcome.\end{center}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{butterfly-payoff.png}
+\caption{Net P\&L at expiry of the short butterfly 200/220/240 (after financing). The diamond marks the actual outcome.}
+\label{fig:butterfly-payoff}
+\end{figure}
 
 The trade makes a profit if NVDA closes below \$207.84 or above \$232.16 for the call version. This trade is opened at \$222.27 which is within the loss zone of this trade setup. The lower break-even is 6.5\% above this price, while the upper break-even is 4.4\% below it.
 
-\subsubsection*{Calls versus puts: which is more expensive?}
+\subsubsection*{Call and Put Butterfly Premium Comparison}
 
 According to the last prices the call butterfly transaction has a basis of \$7.82 versus \$8.00 for the put transaction. Therefore the call butterfly is \$0.18 more expensive than the put butterfly (in terms of basis per share) or \$18 more expensive by the contract size in terms of the total credit to receive. The notebook does not print the bid and ask prices for the 200/220/240 calls, only the last prices are shown.
-
-\noindent\textbf{Table 5: Credit from selling the butterfly under each pricing basis}\par
 
 \begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\caption{Credit from selling the butterfly under each pricing basis}\label{tab:butterfly-credit}\\
+\toprule
+
+Pricing basis & Call credit per contract & Put credit per contract & Put minus call, per share \\\midrule\endfirsthead
 \toprule
 
 Pricing basis & Call credit per contract & Put credit per contract & Put minus call, per share \\\midrule\endhead
@@ -646,6 +936,10 @@ Last & \$782.00 & \$800.00 & 0.18 \\
 \begingroup\small\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.15}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}}
+\caption{Alternative volatility strategies}\label{tab:volatility-robustness}\\
+\toprule
+
+Position & Strikes & Entry cash flow per contract & Payoff per share & Net P\&L per contract \\\midrule\endfirsthead
 \toprule
 
 Position & Strikes & Entry cash flow per contract & Payoff per share & Net P\&L per contract \\\midrule\endhead
@@ -660,13 +954,9 @@ Short butterfly, Bloomberg chain (cross-check) & 215 / 220 / 225 & +\$49 / +\$53
 
 \bottomrule\end{longtable}\endgroup
 
-\subsection{Discussion:}
+\subsection{Discussion}
 
-\subsubsection*{What the signal says}
-
-And looking at HV22 relative to ATM implied volatility in the options market, it is sitting at 13.1 points above with volatility stable. The recent history has shown that real history has been larger than the market has priced in, so we can buy volatility with limited risk as options are cheap. And looking back over the holding period of the strategy, the realized volatility of the stock is 24.8\% and the ATM volatility of the options is 30.7\% so the volatility view did not come to fruition.
-
-\subsubsection*{Why the trade lost money}
+Looking at HV22 relative to ATM implied volatility in the options market, it is sitting at 13.1 points above with volatility stable. The recent history has shown that real history has been larger than the market has priced in, so we can buy volatility with limited risk as options are cheap. And looking back over the holding period of the strategy, the realized volatility of the stock is 24.8\% and the ATM volatility of the options is 30.7\% so the volatility view did not come to fruition.
 
 However, as the stock price falls to 214.13 (\$8.14 below the opening price) it is now well within the body of the short 200–240 winged spread of a short butterfly position. This type of short butterfly loses money when the stock price is below the lower strike price of the short call wing, losing \$14.13 per share (versus credit of \$7.82 to \$8.00 per share for the setup). In addition, the long-volatility positions of a straddle and a strangle have also performed very poorly. The return on the straddle was a loss of \$950.87 per contract and the return on the strangle was a loss of \$323.02 per contract. Note that the high premium for a short straddle of \$1,533 and a short strangle of \$322 per contract was not repaid. This option is very one sided in terms of how much money it can make versus how much it can lose. As I noted above, the point at which the option would start to become profitable would be for the stock price to fall more than \$14 from the current price or for it to rise more than \$10. The current stock price is \$222.27 so for this call version of the option to become profitable the stock would have to fall to \$208.27 or below (\$222.27 – \$14) or to rise to \$232.27 or above (\$222.27 + \$10).
 
@@ -674,7 +964,7 @@ However, as the stock price falls to 214.13 (\$8.14 below the opening price) it 
 
 We know from put-call parity that two butterflies on puts and calls will trade at approximately the same price. We notice however that the call version of the butterfly is currently trading \$0.18 over the put version. The far out the strike price of the option’s legs the less likely we are to see current prices, let alone for all of the option’s legs to current and printing at the same time. On the Bloomberg chain the difference between the two option positions has ranged from \$0.04 to \$0.05, which is simply the size of the option’s bid ask spread. Thus there is no arbitrage opportunity and the price disparity between the two positions is simply a function of an efficient market.
 
-\subsection{Conclusion:}
+\subsection{Conclusion}
 
 NVDA closed on trade date at \$214.13 within the \$20 wing spread of the short NVDA 200/220/240 butterfly spread. As a result of the lower than implied volatility, the short call version of the trade lost \$628.52 per contract. The short put version lost \$610.46 per contract. The difference in loss of \$18 per share of call options was due to stale, non-synchronous last prices vs. real time prices.
 

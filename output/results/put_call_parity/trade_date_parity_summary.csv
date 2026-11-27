@@ -1,0 +1,6 @@
+metric,value
+Trade-date strike pairs,96.0
+Last-price deviations above tolerance,96.0
+Benchmark outside option quote interval,6.0
+Outside interval with both bids positive,5.0
+Mean absolute residual (USD/share),65.17002077375086

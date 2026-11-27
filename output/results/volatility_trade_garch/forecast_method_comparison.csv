@@ -1,0 +1,5 @@
+Signal,Version,strategy,pnl_per_standard_spread
+HV22,Calls,Short butterfly,-628.5164536986297
+HV22,Puts,Short butterfly,-610.4592876712322
+GARCH,Calls,Short butterfly,-628.5164536986297
+GARCH,Puts,Short butterfly,-610.4592876712322
